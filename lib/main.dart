@@ -32,6 +32,7 @@ import 'package:muslim_app/core/constants/app_info.dart';
 import 'package:muslim_app/features/alarm/data/services/notification_service.dart';
 import 'package:muslim_app/features/alarm/data/services/alarm_ring_service.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -134,19 +135,14 @@ class MyApp extends StatelessWidget {
       builder: (context, settingsState) {
         final appTheme = getThemeById(settingsState.themeMode);
 
-        final isRtl =
-            settingsState.languageCode == 'ar' ||
-            settingsState.languageCode == 'ur';
-
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Prayer Times App',
           theme: buildThemeData(appTheme),
 
-          builder: (context, child) => Directionality(
-            textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-            child: child!,
-          ),
+          locale: Locale(settingsState.languageCode),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
 
           home: AlarmLaunchGate(child: const HomePage()),
         );

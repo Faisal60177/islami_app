@@ -1,1984 +1,1214 @@
-import 'package:flutter/material.dart';
-
-class AppLanguage {
-  final String code;
-  final String name;
-  final String nativeName;
-  final String flag;
-  final bool isRtl;
-
-  const AppLanguage({
-    required this.code,
-    required this.name,
-    required this.nativeName,
-    required this.flag,
-    this.isRtl = false,
-  });
-}
-
-const List<AppLanguage> supportedLanguages = [
-  AppLanguage(code: 'en', name: 'English',  nativeName: 'English',    flag: '🇬🇧'),
-  AppLanguage(code: 'ar', name: 'Arabic',   nativeName: 'العربية',    flag: '🇸🇦', isRtl: true),
-  AppLanguage(code: 'bn', name: 'Bengali',  nativeName: 'বাংলা',      flag: '🇧🇩'),
-  AppLanguage(code: 'ur', name: 'Urdu',     nativeName: 'اردو',       flag: '🇵🇰', isRtl: true),
-  AppLanguage(code: 'tr', name: 'Turkish',  nativeName: 'Türkçe',     flag: '🇹🇷'),
-  AppLanguage(code: 'id', name: 'Indonesian',nativeName:'Bahasa Indonesia', flag: '🇮🇩'),
-  AppLanguage(code: 'ms', name: 'Malay',    nativeName: 'Bahasa Melayu', flag: '🇲🇾'),
-  AppLanguage(code: 'fr', name: 'French',   nativeName: 'Français',   flag: '🇫🇷'),
-  AppLanguage(code: 'de', name: 'German',   nativeName: 'Deutsch',    flag: '🇩🇪'),
-  AppLanguage(code: 'ru', name: 'Russian',  nativeName: 'Русский',    flag: '🇷🇺'),
-];
-
-const Map<String, Map<String, String>> _translations = {
-  'en': {
-    'fajr': 'Fajr',        'dhuhr': 'Dhuhr',       'asr': 'Asr',
-    'maghrib': 'Maghrib',  'isha': 'Isha',          'sunrise': 'Sunrise',
-    'sunset': 'Sunset',    'noon': 'Noon',          'tahajjud': 'Tahajjud',
-    'ishraq': 'Ishraq',    'chasht': 'Chasht',      'zawal': 'Zawal',
-    'awabin': 'Awabin',    'iftar': 'Iftar',        'sahri': 'Sahri End',
-    'today': 'Today',      'tools': 'Tools',        'quran': 'Quran',
-    'duas': 'duas',        'menu': 'menu',          'settings': 'Settings',
-    'profile': 'Profile',  'logout': 'Sign Out',    'prayer_times': 'Prayer Times',
-    'salat_prayers': 'Salat Prayers',
-    'prohibited_times': 'Prohibited Times',
-    'sawm_times': 'Sawm Times',
-    'nafal_prayers': 'Nafal Prayers',
-    'active': 'Active',    'now': 'Now',            'prohibited': 'Prohibited',
-    'locating': 'Locating...',
-    'permission_denied': 'Permission denied',
-    'loading': 'Loading...',
-    'your_toolkit': 'Your Islamic Toolkit',
-    'knowledge': 'Knowledge',
-    'learn_explore': 'Learn & Explore',
-    'amal': 'Amal',
-    'worship_reflect': 'Worship & Reflect',
-    'utilities': 'Utilities & More',
-    'tasbih': 'Tasbih',
-    'inspiration': 'Inspiration',
-    'qibla': 'Qibla',
-    'calendar': 'Calendar',
-    'notification': 'Notification',
-    'masail': 'Masail',
-
-    'location_updated_successfully': 'Location updated successfully',
-    'location_saved_successfully': 'Location saved successfully',
-    'set_up_location': 'Set Up Location',
-    'find_city_for_prayer_times': 'Find your city for prayer times',
-    'search_your_city': 'Search your city...',
-    'current_location': 'Current Location',
-    'use_current_location_gps': 'Use Current Location (GPS)',
-    'detecting_your_location': 'Detecting your location...',
-    'location_permission_denied_title': 'Location Permission Denied',
-    'enable_gps_permission_desc': 'Please enable GPS permission in your device settings.',
-    'result': 'result',
-    'found': 'found',
-    'search': 'Search',
-    'save': 'Save',
-    'tafsir': 'Tafsir',
-    'tilawat': 'Tilawat',
-    'alarm': 'Alarm',
-
-
-    'category': 'Category',
-    'all': 'All',
-    'favorite': 'Favorite',
-    'bookmark': 'Bookmark',
-    'search_duas': 'Search duas...',
-    'no_bookmark_yet': 'No Bookmark yet',
-    'no_bookmark_desc': 'Tap the bookmark icon on any dua to save it here',
-    'no_results_found': 'No results found',
-    'try_different_search': 'Try a different search term',
-    'no_favorites_yet': 'No favorites yet',
-    'no_favorites_desc': 'Tap the heart on any dua to save it here',
-    'loading_duas': 'Loading duas...',
-    'no_duas_found': 'No duas found',
-    'no_duas_in_category': 'No duas in this category',
-    'no_categories_found': 'No categories found',
-    'categories': 'Categories',
-    'view_all': 'View all',
-    'added_to_favorites': 'Added to Favorites',
-    'removed_from_favorites': 'Removed from Favorites',
-    'added_to_bookmarked': 'Added to Bookmarked',
-    'removed_from_bookmark': 'Removed from Bookmark',
-    'reference': 'Reference',
-    'copied_to_clipboard': 'Copied to clipboard',
-    'sharing': 'Sharing…',
-    'unfavorite': 'Unfavorite',
-    'remove_bookmark': 'Remove Bookmark',
-    'copy': 'Copy',
-    'share': 'Share',
-    'copy_dua': 'Copy Dua',
-    'share_dua': 'Share Dua',
-    'transliteration': 'Transliteration',
-    'translation': 'Translation',
-    'description': 'Description',
-    'reference_label': 'REFERENCE',
-    'playing_recitation': 'Playing recitation…',
-    'listen_to_recitation': 'Listen to recitation',
-    'duas_adhkar': 'duas & Adhkar',
-    'saved': 'Saved',
-    'search_duas_hint': 'Search duas...',
-
-    'menu_title': 'menu',
-    'account': 'Account',
-    'support': 'Support',
-    'info': 'Info',
-    'session': 'Session',
-    'profile_subtitle': 'View & edit your profile',
-    'settings_subtitle': 'App preferences & configuration',
-    'contact_us': 'Contact Us',
-    'contact_subtitle': 'Get help from our team',
-    'share_app': 'Share App',
-    'share_subtitle': 'Spread the good',
-    'rate_us': 'Rate Us',
-    'rate_subtitle': 'Your review means a lot',
-    'about_app': 'About App',
-    'about_subtitle': 'See what\'s new',
-    'sign_out': 'Sign Out',
-    'sign_out_subtitle': 'End your current session',
-    'assalamu_alaikum': 'Assalamu Alaikum,',
-    'welcome': 'Welcome!',
-    'sign_in': 'Sign In',
-    'sign_in_subtitle': 'Sign in to sync progress',
-    'active_badge': 'Active',
-    'quote_hardship': '"Indeed, with hardship comes ease."',
-    'quote_hardship_ref': '— quran_tilawat 94:5',
-    'muslim_user': 'Muslim User',
-
-    'location_section': 'LOCATION',
-    'hijri_section': 'HIJRI CALENDAR',
-    'language_section': 'LANGUAGE',
-    'appearance_section': 'APPEARANCE',
-    'notifications_section': 'NOTIFICATIONS',
-    'display_section': 'DISPLAY',
-    'session_section': 'SESSION',
-    'location_title': 'Prayer Location',
-    'location_subtitle': 'Set your city for accurate times',
-    'change': 'Change',
-    'app_name': 'Islamic App',
-    'version': 'Version 2.5.0',
-    'quote_patience': '"And seek help through patience and prayer."',
-    'quote_patience_ref': '— quran_tilawat 2:45',
-
-    'monday': 'Monday',
-    'tuesday': 'Tuesday',
-    'wednesday': 'Wednesday',
-    'thursday': 'Thursday',
-    'friday': 'Friday',
-    'saturday': 'Saturday',
-    'sunday': 'Sunday',
-
-    'january': 'January',
-    'february': 'February',
-    'march': 'March',
-    'april': 'April',
-    'may_month': 'May',
-    'june': 'June',
-    'july': 'July',
-    'august': 'August',
-    'september': 'September',
-    'october': 'October',
-    'november': 'November',
-    'december': 'December',
-
-    'hijri_ah': 'AH',
-    'hijri_month_1':  'Muharram',
-    'hijri_month_2':  'Safar',
-    'hijri_month_3':  'Rabi\' al-Awwal',
-    'hijri_month_4':  'Rabi\' al-Thani',
-    'hijri_month_5':  'Jumada al-Awwal',
-    'hijri_month_6':  'Jumada al-Thani',
-    'hijri_month_7':  'Rajab',
-    'hijri_month_8':  'Sha\'ban',
-    'hijri_month_9':  'Ramadan',
-    'hijri_month_10': 'Shawwal',
-    'hijri_month_11': 'Dhu al-Qi\'dah',
-    'hijri_month_12': 'Dhu al-Hijjah',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-  'ar': {
-    'fajr': 'الفجر',       'dhuhr': 'الظهر',       'asr': 'العصر',
-    'maghrib': 'المغرب',   'isha': 'العشاء',        'sunrise': 'الشروق',
-    'sunset': 'الغروب',    'noon': 'الزوال',        'tahajjud': 'التهجد',
-    'ishraq': 'الإشراق',   'chasht': 'الضحى',       'zawal': 'الزوال',
-    'awabin': 'الأوابين',  'iftar': 'الإفطار',      'sahri': 'نهاية السحور',
-    'today': 'اليوم',      'tools': 'أدوات',        'quran': 'القرآن',
-    'duas': 'الأدعية',     'menu': 'القائمة',       'settings': 'الإعدادات',
-    'profile': 'الملف',    'logout': 'تسجيل الخروج','prayer_times': 'أوقات الصلاة',
-    'salat_prayers': 'الصلوات الفريضة',
-    'prohibited_times': 'أوقات النهي',
-    'sawm_times': 'أوقات الصيام',
-    'nafal_prayers': 'صلوات النافلة',
-    'active': 'نشط',       'now': 'الآن',           'prohibited': 'محظور',
-    'locating': 'جارٍ التحديد...',
-    'permission_denied': 'تم رفض الإذن',
-    'loading': 'جارٍ التحميل...',
-    'your_toolkit': 'مجموعة أدواتك الإسلامية',
-    'knowledge': 'المعرفة',
-    'learn_explore': 'تعلم واستكشف',
-    'amal': 'العمل',
-    'worship_reflect': 'عبادة وتأمل',
-    'utilities': 'الأدوات والمزيد',
-    'tasbih': 'التسبيح',
-    'inspiration': 'الإلهام',
-    'qibla': 'القبلة',
-    'calendar': 'التقويم',
-    'notification': 'الإشعارات',
-    'masail': 'مسائل',
-    'tafsir': 'تفسير',
-    'tilawat': 'تلاوة',
-    'alarm': 'منبه',
-
-    'location_updated_successfully': 'تم تحديث الموقع بنجاح',
-    'location_saved_successfully': 'تم حفظ الموقع بنجاح',
-    'set_up_location': 'تعيين الموقع',
-    'find_city_for_prayer_times': 'ابحث عن مدينتك لأوقات الصلاة',
-    'search_your_city': 'ابحث عن مدينتك...',
-    'current_location': 'الموقع الحالي',
-    'use_current_location_gps': 'استخدام الموقع الحالي (GPS)',
-    'detecting_your_location': 'جارٍ تحديد موقعك...',
-    'location_permission_denied_title': 'تم رفض إذن الموقع',
-    'enable_gps_permission_desc': 'يرجى تمكين إذن GPS في إعدادات جهازك.',
-    'result': 'نتيجة',
-    'found': 'تم العثور عليها',
-    'search': 'بحث',
-    'save': 'حفظ',
-
-    'category': 'الفئة',
-    'all': 'الكل',
-    'favorite': 'المفضلة',
-    'bookmark': 'المرجعية',
-    'search_duas': 'ابحث عن الأدعية...',
-    'no_bookmark_yet': 'لا توجد مرجعيات بعد',
-    'no_bookmark_desc': 'اضغط على أيقونة المرجعية في أي دعاء لحفظه هنا',
-    'no_results_found': 'لا توجد نتائج',
-    'try_different_search': 'جرّب مصطلح بحث مختلف',
-    'no_favorites_yet': 'لا توجد مفضلات بعد',
-    'no_favorites_desc': 'اضغط على القلب في أي دعاء لحفظه هنا',
-    'loading_duas': 'جارٍ تحميل الأدعية...',
-    'no_duas_found': 'لم يتم العثور على أدعية',
-    'no_duas_in_category': 'لا توجد أدعية في هذه الفئة',
-    'no_categories_found': 'لم يتم العثور على فئات',
-    'categories': 'الفئات',
-    'view_all': 'عرض الكل',
-    'added_to_favorites': 'تمت الإضافة إلى المفضلة',
-    'removed_from_favorites': 'تمت الإزالة من المفضلة',
-    'added_to_bookmarked': 'تمت الإضافة إلى المرجعيات',
-    'removed_from_bookmark': 'تمت الإزالة من المرجعية',
-    'reference': 'المرجع',
-    'copied_to_clipboard': 'تم النسخ إلى الحافظة',
-    'sharing': 'جارٍ المشاركة…',
-    'unfavorite': 'إلغاء التفضيل',
-    'remove_bookmark': 'إزالة المرجعية',
-    'copy': 'نسخ',
-    'share': 'مشاركة',
-    'copy_dua': 'نسخ الدعاء',
-    'share_dua': 'مشاركة الدعاء',
-    'transliteration': 'النقحرة',
-    'translation': 'الترجمة',
-    'description': 'الوصف',
-    'reference_label': 'المرجع',
-    'playing_recitation': 'جارٍ تشغيل التلاوة…',
-    'listen_to_recitation': 'الاستماع إلى التلاوة',
-    'duas_adhkar': 'الأدعية والأذكار',
-    'saved': 'تم الحفظ',
-    'search_duas_hint': 'ابحث عن الأدعية...',
-
-
-    'menu_title': 'القائمة',
-    'account': 'الحساب',
-    'support': 'الدعم',
-    'info': 'معلومات',
-    'session': 'الجلسة',
-    'profile_subtitle': 'عرض وتعديل ملفك الشخصي',
-    'settings_subtitle': 'تفضيلات التطبيق والإعدادات',
-    'contact_us': 'اتصل بنا',
-    'contact_subtitle': 'احصل على مساعدة من فريقنا',
-    'share_app': 'مشاركة التطبيق',
-    'share_subtitle': 'انشر الخير',
-    'rate_us': 'قيّمنا',
-    'rate_subtitle': 'مراجعتك تعني لنا الكثير',
-    'about_app': 'حول التطبيق',
-    'about_subtitle': 'اكتشف الجديد',
-    'sign_out': 'تسجيل الخروج',
-    'sign_out_subtitle': 'إنهاء جلستك الحالية',
-    'assalamu_alaikum': 'السلام عليكم،',
-    'welcome': 'أهلاً بك!',
-    'sign_in': 'تسجيل الدخول',
-    'sign_in_subtitle': 'سجّل دخولك لمزامنة تقدمك',
-    'active_badge': 'نشط',
-    'quote_hardship': '"إن مع العسر يسراً."',
-    'quote_hardship_ref': '— القرآن 94:5',
-    'muslim_user': 'مستخدم مسلم',
-    'location_section': 'الموقع',
-    'hijri_section': 'التقويم الهجري',
-    'language_section': 'اللغة',
-    'appearance_section': 'المظهر',
-    'notifications_section': 'الإشعارات',
-    'display_section': 'العرض',
-    'session_section': 'الجلسة',
-    'location_title': 'موقع الصلاة',
-    'location_subtitle': 'حدد مدينتك للحصول على أوقات دقيقة',
-    'change': 'تغيير',
-    'app_name': 'تطبيق إسلامي',
-    'version': 'الإصدار 2.5.0',
-    'quote_patience': '"واستعينوا بالصبر والصلاة."',
-    'quote_patience_ref': '— القرآن 2:45',
-
-    'monday': 'الاثنين',
-    'tuesday': 'الثلاثاء',
-    'wednesday': 'الأربعاء',
-    'thursday': 'الخميس',
-    'friday': 'الجمعة',
-    'saturday': 'السبت',
-    'sunday': 'الأحد',
-
-    'january': 'يناير',
-    'february': 'فبراير',
-    'march': 'مارس',
-    'april': 'أبريل',
-    'may_month': 'مايو',
-    'june': 'يونيو',
-    'july': 'يوليو',
-    'august': 'أغسطس',
-    'september': 'سبتمبر',
-    'october': 'أكتوبر',
-    'november': 'نوفمبر',
-    'december': 'ديسمبر',
-
-    'hijri_ah': 'هـ',
-    'hijri_month_1':  'مُحَرَّم',
-    'hijri_month_2':  'صَفَر',
-    'hijri_month_3':  'رَبِيع الأَوَّل',
-    'hijri_month_4':  'رَبِيع الثَّانِي',
-    'hijri_month_5':  'جُمَادَى الأُولَى',
-    'hijri_month_6':  'جُمَادَى الآخِرَة',
-    'hijri_month_7':  'رَجَب',
-    'hijri_month_8':  'شَعْبَان',
-    'hijri_month_9':  'رَمَضَان',
-    'hijri_month_10': 'شَوَّال',
-    'hijri_month_11': 'ذُو القَعْدَة',
-    'hijri_month_12': 'ذُو الحِجَّة',
-
-    '0': '٠',
-    '1': '١',
-    '2': '٢',
-    '3': '٣',
-    '4': '٤',
-    '5': '٥',
-    '6': '٦',
-    '7': '٧',
-    '8': '٨',
-    '9': '٩',
-  },
-  'bn': {
-    'fajr': 'ফজর',         'dhuhr': 'জোহর',        'asr': 'আসর',
-    'maghrib': 'মাগরিব',   'isha': 'এশা',           'sunrise': 'সূর্যোদয়',
-    'sunset': 'সূর্যাস্ত',  'noon': 'দুপুর',         'tahajjud': 'তাহাজ্জুদ',
-    'ishraq': 'ইশরাক',     'chasht': 'চাশত',        'zawal': 'যাওয়াল',
-    'awabin': 'আওয়াবিন',   'iftar': 'ইফতার',        'sahri': 'সেহরি শেষ',
-    'today': 'আজ',          'tools': 'টুলস',         'quran': 'কুরআন',
-    'duas': 'দোয়া',         'menu': 'মেনু',          'settings': 'সেটিংস',
-    'profile': 'প্রোফাইল', 'logout': 'সাইন আউট',   'prayer_times': 'নামাজের সময়',
-    'salat_prayers': 'ফরজ নামাজ',
-    'prohibited_times': 'নিষিদ্ধ সময়',
-    'sawm_times': 'রোজার সময়',
-    'nafal_prayers': 'নফল নামাজ',
-    'active': 'সক্রিয়',   'now': 'এখন',            'prohibited': 'নিষিদ্ধ',
-    'locating': 'অবস্থান খোঁজা হচ্ছে...',
-    'permission_denied': 'অনুমতি অস্বীকৃত',
-    'loading': 'লোড হচ্ছে...',
-    'your_toolkit': 'আপনার ইসলামিক টুলকিট',
-    'knowledge': 'জ্ঞান',
-    'learn_explore': 'শিখুন ও জানুন',
-    'amal': 'আমল',
-    'worship_reflect': 'ইবাদত ও চিন্তা',
-    'utilities': 'টুলস ও অন্যান্য',
-    'tasbih': 'তাসবিহ',
-    'inspiration': 'অনুপ্রেরণা',
-    'qibla': 'কিবলা',
-    'calendar': 'ক্যালেন্ডার',
-    'notification': 'নোটিফিকেশন',
-    'masail': 'মাসাইল',
-    'tafsir': 'তাফসির',
-    'tilawat': 'তিলাওয়াত',
-    'alarm': 'অ্যালার্ম',
-
-    'location_updated_successfully': 'অবস্থান সফলভাবে আপডেট হয়েছে',
-    'location_saved_successfully': 'অবস্থান সফলভাবে সংরক্ষিত হয়েছে',
-    'set_up_location': 'অবস্থান সেট করুন',
-    'find_city_for_prayer_times': 'নামাজের সময়ের জন্য আপনার শহর খুঁজুন',
-    'search_your_city': 'আপনার শহর খুঁজুন...',
-    'current_location': 'বর্তমান অবস্থান',
-    'use_current_location_gps': 'বর্তমান অবস্থান ব্যবহার করুন (GPS)',
-    'detecting_your_location': 'আপনার অবস্থান সনাক্ত করা হচ্ছে...',
-    'location_permission_denied_title': 'অবস্থান অনুমতি প্রত্যাখ্যাত',
-    'enable_gps_permission_desc': 'অনুগ্রহ করে আপনার ডিভাইসের সেটিংসে GPS অনুমতি সক্রিয় করুন।',
-    'result': 'ফলাফল',
-    'found': 'পাওয়া গেছে',
-    'search': 'অনুসন্ধান',
-    'save': 'সংরক্ষণ করুন',
-
-    'category': 'বিভাগ',
-    'all': 'সব',
-    'favorite': 'পছন্দের',
-    'bookmark': 'বুকমার্ক',
-    'search_duas': 'দোয়া খুঁজুন...',
-    'no_bookmark_yet': 'এখনো কোনো বুকমার্ক নেই',
-    'no_bookmark_desc': 'যেকোনো দোয়ায় বুকমার্ক আইকনে চাপ দিয়ে এখানে সংরক্ষণ করুন',
-    'no_results_found': 'কোনো ফলাফল পাওয়া যায়নি',
-    'try_different_search': 'ভিন্ন কিছু দিয়ে খুঁজুন',
-    'no_favorites_yet': 'এখনো কোনো পছন্দের দোয়া নেই',
-    'no_favorites_desc': 'যেকোনো দোয়ায় হার্টে চাপ দিয়ে এখানে সংরক্ষণ করুন',
-    'loading_duas': 'দোয়া লোড হচ্ছে...',
-    'no_duas_found': 'কোনো দোয়া পাওয়া যায়নি',
-    'no_duas_in_category': 'এই বিভাগে কোনো দোয়া নেই',
-    'no_categories_found': 'কোনো বিভাগ পাওয়া যায়নি',
-    'categories': 'বিভাগসমূহ',
-    'view_all': 'সব দেখুন',
-    'added_to_favorites': 'পছন্দের তালিকায় যোগ হয়েছে',
-    'removed_from_favorites': 'পছন্দের তালিকা থেকে সরানো হয়েছে',
-    'added_to_bookmarked': 'বুকমার্কে যোগ হয়েছে',
-    'removed_from_bookmark': 'বুকমার্ক থেকে সরানো হয়েছে',
-    'reference': 'রেফারেন্স',
-    'copied_to_clipboard': 'ক্লিপবোর্ডে কপি হয়েছে',
-    'sharing': 'শেয়ার হচ্ছে…',
-    'unfavorite': 'পছন্দ থেকে সরান',
-    'remove_bookmark': 'বুকমার্ক সরান',
-    'copy': 'কপি',
-    'share': 'শেয়ার',
-    'copy_dua': 'দোয়া কপি করুন',
-    'share_dua': 'দোয়া শেয়ার করুন',
-    'transliteration': 'উচ্চারণ',
-    'translation': 'অনুবাদ',
-    'description': 'বিবরণ',
-    'reference_label': 'রেফারেন্স',
-    'playing_recitation': 'তেলাওয়াত চলছে…',
-    'listen_to_recitation': 'তেলাওয়াত শুনুন',
-    'duas_adhkar': 'দোয়া ও যিকর',
-    'saved': 'সংরক্ষিত',
-    'search_duas_hint': 'দোয়া খুঁজুন...',
-
-
-    'menu_title': 'মেনু',
-    'account': 'অ্যাকাউন্ট',
-    'support': 'সহায়তা',
-    'info': 'তথ্য',
-    'session': 'সেশন',
-    'profile_subtitle': 'আপনার প্রোফাইল দেখুন ও সম্পাদন করুন',
-    'settings_subtitle': 'অ্যাপ পছন্দ ও কনফিগারেশন',
-    'contact_us': 'যোগাযোগ করুন',
-    'contact_subtitle': 'আমাদের দল থেকে সাহায্য নিন',
-    'share_app': 'অ্যাপ শেয়ার করুন',
-    'share_subtitle': 'ভালো ছড়িয়ে দিন',
-    'rate_us': 'রেটিং দিন',
-    'rate_subtitle': 'আপনার মতামত আমাদের কাছে মূল্যবান',
-    'about_app': 'অ্যাপ সম্পর্কে',
-    'about_subtitle': 'নতুন কী আছে দেখুন',
-    'sign_out': 'সাইন আউট',
-    'sign_out_subtitle': 'আপনার বর্তমান সেশন শেষ করুন',
-    'assalamu_alaikum': 'আস-সালামু আলাইকুম,',
-    'welcome': 'স্বাগতম!',
-    'sign_in': 'সাইন ইন',
-    'sign_in_subtitle': 'অগ্রগতি সিঙ্ক করতে সাইন ইন করুন',
-    'active_badge': 'সক্রিয়',
-    'quote_hardship': '"নিশ্চয়ই কষ্টের সাথে স্বস্তি আছে।"',
-    'quote_hardship_ref': '— কুরআন ৯৪:৫',
-    'muslim_user': 'মুসলিম ব্যবহারকারী',
-    'location_section': 'অবস্থান',
-    'hijri_section': 'হিজরি ক্যালেন্ডার',
-    'language_section': 'ভাষা',
-    'appearance_section': 'চেহারা',
-    'notifications_section': 'নোটিফিকেশন',
-    'display_section': 'ডিসপ্লে',
-    'session_section': 'সেশন',
-    'location_title': 'নামাজের অবস্থান',
-    'location_subtitle': 'সঠিক সময়ের জন্য আপনার শহর সেট করুন',
-    'change': 'পরিবর্তন করুন',
-    'app_name': 'ইসলামিক অ্যাপ',
-    'version': 'ভার্সন ২.৫.০',
-    'quote_patience': '"ধৈর্য ও নামাজের মাধ্যমে সাহায্য চাও।"',
-    'quote_patience_ref': '— কুরআন ২:৪৫',
-
-    'monday': 'সোমবার',
-    'tuesday': 'মঙ্গলবার',
-    'wednesday': 'বুধবার',
-    'thursday': 'বৃহস্পতিবার',
-    'friday': 'শুক্রবার',
-    'saturday': 'শনিবার',
-    'sunday': 'রবিবার',
-
-    'january': 'জানুয়ারি',
-    'february': 'ফেব্রুয়ারি',
-    'march': 'মার্চ',
-    'april': 'এপ্রিল',
-    'may_month': 'মে',
-    'june': 'জুন',
-    'july': 'জুলাই',
-    'august': 'আগস্ট',
-    'september': 'সেপ্টেম্বর',
-    'october': 'অক্টোবর',
-    'november': 'নভেম্বর',
-    'december': 'ডিসেম্বর',
-
-    'hijri_ah': 'হি',
-    'hijri_month_1':  'মুহররম',
-    'hijri_month_2':  'সফর',
-    'hijri_month_3':  'রবিউল আউয়াল',
-    'hijri_month_4':  'রবিউস সানি',
-    'hijri_month_5':  'জুমাদাল আউয়াল',
-    'hijri_month_6':  'জুমাদাস সানি',
-    'hijri_month_7':  'রজব',
-    'hijri_month_8':  'শাবান',
-    'hijri_month_9':  'রমজান',
-    'hijri_month_10': 'শাওয়াল',
-    'hijri_month_11': 'জিলকদ',
-    'hijri_month_12': 'জিলহজ',
-
-    '0': '০',
-    '1': '১',
-    '2': '২',
-    '3': '৩',
-    '4': '৪',
-    '5': '৫',
-    '6': '৬',
-    '7': '৭',
-    '8': '৮',
-    '9': '৯',
-  },
-  'ur': {
-    'fajr': 'فجر',         'dhuhr': 'ظہر',          'asr': 'عصر',
-    'maghrib': 'مغرب',     'isha': 'عشاء',           'sunrise': 'طلوع آفتاب',
-    'sunset': 'غروب آفتاب','noon': 'زوال',           'tahajjud': 'تہجد',
-    'ishraq': 'اشراق',     'chasht': 'چاشت',         'zawal': 'زوال',
-    'awabin': 'اوابین',    'iftar': 'افطار',         'sahri': 'سحری ختم',
-    'today': 'آج',         'tools': 'ٹولز',          'quran': 'قرآن',
-    'duas': 'دعائیں',      'menu': 'مینو',           'settings': 'ترتیبات',
-    'profile': 'پروفائل',  'logout': 'سائن آوٹ',    'prayer_times': 'نماز کے اوقات',
-    'salat_prayers': 'فرض نمازیں',
-    'prohibited_times': 'ممنوع اوقات',
-    'sawm_times': 'روزے کے اوقات',
-    'nafal_prayers': 'نفل نمازیں',
-    'active': 'فعال',      'now': 'ابھی',            'prohibited': 'ممنوع',
-    'locating': 'مقام تلاش ہو رہا ہے...',
-    'permission_denied': 'اجازت سے انکار',
-    'loading': 'لوڈ ہو رہا ہے...',
-    'your_toolkit': 'آپ کا اسلامی ٹول کٹ',
-    'knowledge': 'علم',
-    'learn_explore': 'سیکھیں اور دریافت کریں',
-    'amal': 'عمل',
-    'worship_reflect': 'عبادت اور غور',
-    'utilities': 'ٹولز اور مزید',
-    'tasbih': 'تسبیح',
-    'inspiration': 'حوصلہ افزائی',
-    'qibla': 'قبلہ',
-    'calendar': 'کیلنڈر',
-    'notification': 'اطلاع',
-    'masail': 'مسائل',
-    'menu_title': 'مینو',
-    'account': 'اکاؤنٹ',
-    'support': 'سپورٹ',
-    'info': 'معلومات',
-    'session': 'سیشن',
-    'profile_subtitle': 'اپنا پروفائل دیکھیں اور ترمیم کریں',
-    'settings_subtitle': 'ایپ کی ترجیحات اور ترتیبات',
-    'contact_us': 'ہم سے رابطہ کریں',
-    'contact_subtitle': 'ہماری ٹیم سے مدد حاصل کریں',
-    'share_app': 'ایپ شیئر کریں',
-    'share_subtitle': 'بھلائی پھیلائیں',
-    'rate_us': 'ہمیں ریٹ کریں',
-    'rate_subtitle': 'آپ کا ریویو ہمارے لیے اہم ہے',
-    'about_app': 'ایپ کے بارے میں',
-    'about_subtitle': 'نیا کیا ہے دیکھیں',
-    'sign_out': 'سائن آوٹ',
-    'sign_out_subtitle': 'اپنا موجودہ سیشن ختم کریں',
-    'assalamu_alaikum': 'السلام علیکم،',
-    'welcome': 'خوش آمدید!',
-    'sign_in': 'سائن ان',
-    'sign_in_subtitle': 'پیشرفت سنک کرنے کے لیے سائن ان کریں',
-    'active_badge': 'فعال',
-    'quote_hardship': '"بے شک مشکل کے ساتھ آسانی ہے۔"',
-    'quote_hardship_ref': '— قرآن 94:5',
-    'muslim_user': 'مسلم صارف',
-    'location_section': 'مقام',
-    'hijri_section': 'ہجری کیلنڈر',
-    'language_section': 'زبان',
-    'appearance_section': 'ظاہری شکل',
-    'notifications_section': 'اطلاعات',
-    'display_section': 'ڈسپلے',
-    'session_section': 'سیشن',
-    'location_title': 'نماز کا مقام',
-    'location_subtitle': 'درست اوقات کے لیے اپنا شہر سیٹ کریں',
-    'change': 'تبدیل کریں',
-    'app_name': 'اسلامی ایپ',
-    'version': 'ورژن 2.5.0',
-    'quote_patience': '"صبر اور نماز کے ذریعے مدد مانگو۔"',
-    'quote_patience_ref': '— قرآن 2:45',
-
-    'location_updated_successfully': 'مقام کامیابی سے اپ ڈیٹ ہو گیا',
-    'location_saved_successfully': 'مقام کامیابی سے محفوظ ہو گیا',
-    'set_up_location': 'مقام سیٹ کریں',
-    'find_city_for_prayer_times': 'نماز کے اوقات کے لیے اپنا شہر تلاش کریں',
-    'search_your_city': 'اپنا شہر تلاش کریں...',
-    'current_location': 'موجودہ مقام',
-    'use_current_location_gps': 'موجودہ مقام استعمال کریں (GPS)',
-    'detecting_your_location': 'آپ کا مقام معلوم کیا جا رہا ہے...',
-    'location_permission_denied_title': 'مقام کی اجازت مسترد',
-    'enable_gps_permission_desc': 'براہ کرم اپنے ڈیوائس کی ترتیبات میں GPS اجازت فعال کریں۔',
-    'result': 'نتیجہ',
-    'found': 'مل گیا',
-    'search': 'تلاش',
-    'save': 'محفوظ کریں',
-    'tafsir': 'تفسیر',
-    'tilawat': 'تلاوت',
-    'alarm': 'الارم',
-
-    'category': 'زمرہ',
-    'all': 'سب',
-    'favorite': 'پسندیدہ',
-    'bookmark': 'بک مارک',
-    'search_duas': 'دعائیں تلاش کریں...',
-    'no_bookmark_yet': 'ابھی تک کوئی بک مارک نہیں',
-    'no_bookmark_desc': 'کسی بھی دعا پر بک مارک آئیکن دبائیں تاکہ یہاں محفوظ ہو',
-    'no_results_found': 'کوئی نتیجہ نہیں ملا',
-    'try_different_search': 'مختلف لفظ سے تلاش کریں',
-    'no_favorites_yet': 'ابھی تک کوئی پسندیدہ نہیں',
-    'no_favorites_desc': 'کسی بھی دعا پر دل دبائیں تاکہ یہاں محفوظ ہو',
-    'loading_duas': 'دعائیں لوڈ ہو رہی ہیں...',
-    'no_duas_found': 'کوئی دعا نہیں ملی',
-    'no_duas_in_category': 'اس زمرے میں کوئی دعا نہیں',
-    'no_categories_found': 'کوئی زمرہ نہیں ملا',
-    'categories': 'زمرہ جات',
-    'view_all': 'سب دیکھیں',
-    'added_to_favorites': 'پسندیدہ میں شامل ہو گیا',
-    'removed_from_favorites': 'پسندیدہ سے ہٹا دیا گیا',
-    'added_to_bookmarked': 'بک مارک میں شامل ہو گیا',
-    'removed_from_bookmark': 'بک مارک سے ہٹا دیا گیا',
-    'reference': 'حوالہ',
-    'copied_to_clipboard': 'کلپ بورڈ میں کاپی ہو گیا',
-    'sharing': 'شیئر ہو رہا ہے…',
-    'unfavorite': 'پسندیدہ سے ہٹائیں',
-    'remove_bookmark': 'بک مارک ہٹائیں',
-    'copy': 'کاپی',
-    'share': 'شیئر',
-    'copy_dua': 'دعا کاپی کریں',
-    'share_dua': 'دعا شیئر کریں',
-    'transliteration': 'تلفظ',
-    'translation': 'ترجمہ',
-    'description': 'تفصیل',
-    'reference_label': 'حوالہ',
-    'playing_recitation': 'تلاوت چل رہی ہے…',
-    'listen_to_recitation': 'تلاوت سنیں',
-    'duas_adhkar': 'دعائیں و اذکار',
-    'saved': 'محفوظ',
-    'search_duas_hint': 'دعائیں تلاش کریں...',
-
-
-
-    'monday': 'پیر',
-    'tuesday': 'منگل',
-    'wednesday': 'بدھ',
-    'thursday': 'جمعرات',
-    'friday': 'جمعہ',
-    'saturday': 'ہفتہ',
-    'sunday': 'اتوار',
-
-    'january': 'جنوری',
-    'february': 'فروری',
-    'march': 'مارچ',
-    'april': 'اپریل',
-    'may_month': 'مئی',
-    'june': 'جون',
-    'july': 'جولائی',
-    'august': 'اگست',
-    'september': 'ستمبر',
-    'october': 'اکتوبر',
-    'november': 'نومبر',
-    'december': 'دسمبر',
-
-    'hijri_ah': 'ھ',
-    'hijri_month_1':  'محرم',
-    'hijri_month_2':  'صفر',
-    'hijri_month_3':  'ربیع الاول',
-    'hijri_month_4':  'ربیع الثانی',
-    'hijri_month_5':  'جمادی الاول',
-    'hijri_month_6':  'جمادی الثانی',
-    'hijri_month_7':  'رجب',
-    'hijri_month_8':  'شعبان',
-    'hijri_month_9':  'رمضان',
-    'hijri_month_10': 'شوال',
-    'hijri_month_11': 'ذوالقعدہ',
-    'hijri_month_12': 'ذوالحجہ',
-
-    '0': '٠',
-    '1': '١',
-    '2': '٢',
-    '3': '٣',
-    '4': '٤',
-    '5': '٥',
-    '6': '٦',
-    '7': '٧',
-    '8': '٨',
-    '9': '٩',
-  },
-  'tr': {
-    'fajr': 'Sabah',       'dhuhr': 'Öğle',         'asr': 'İkindi',
-    'maghrib': 'Akşam',    'isha': 'Yatsı',          'sunrise': 'Güneş Doğuşu',
-    'sunset': 'Güneş Batışı','noon': 'Öğle Vakti',  'tahajjud': 'Teheccüd',
-    'ishraq': 'İşrak',     'chasht': 'Kuşluk',       'zawal': 'Zeval',
-    'awabin': 'Evvabin',   'iftar': 'İftar',         'sahri': 'Sahur Sonu',
-    'today': 'Bugün',      'tools': 'Araçlar',       'quran': 'Kuran',
-    'duas': 'Dualar',      'menu': 'Menü',           'settings': 'Ayarlar',
-    'profile': 'Profil',   'logout': 'Çıkış',        'prayer_times': 'Namaz Vakitleri',
-    'salat_prayers': 'Farz Namazlar',
-    'prohibited_times': 'Yasak Vakitler',
-    'sawm_times': 'Oruç Vakitleri',
-    'nafal_prayers': 'Nafile Namazlar',
-    'active': 'Aktif',     'now': 'Şimdi',           'prohibited': 'Yasak',
-    'locating': 'Konum bulunuyor...',
-    'permission_denied': 'İzin reddedildi',
-    'loading': 'Yükleniyor...',
-    'your_toolkit': 'İslami Araç Setiniz',
-    'knowledge': 'Bilgi',
-    'learn_explore': 'Öğren ve Keşfet',
-    'amal': 'Amel',
-    'worship_reflect': 'İbadet ve Tefekkür',
-    'utilities': 'Araçlar ve Daha Fazlası',
-    'tasbih': 'Tesbih',
-    'inspiration': 'İlham',
-    'qibla': 'Kıble',
-    'calendar': 'Takvim',
-    'notification': 'Bildirim',
-    'masail': 'Masail',
-    'menu_title': 'Menü',
-    'account': 'Hesap',
-    'support': 'Destek',
-    'info': 'Bilgi',
-    'session': 'Oturum',
-    'profile_subtitle': 'Profilinizi görüntüleyin ve düzenleyin',
-    'settings_subtitle': 'Uygulama tercihleri ve yapılandırma',
-    'contact_us': 'Bize Ulaşın',
-    'contact_subtitle': 'Ekibimizden yardım alın',
-    'share_app': 'Uygulamayı Paylaş',
-    'share_subtitle': 'İyiliği yay',
-    'rate_us': 'Bizi Değerlendir',
-    'rate_subtitle': 'Yorumunuz bizim için çok şey ifade ediyor',
-    'about_app': 'Uygulama Hakkında',
-    'about_subtitle': 'Yeniliklere göz atın',
-    'sign_out': 'Çıkış Yap',
-    'sign_out_subtitle': 'Mevcut oturumunuzu sonlandırın',
-    'assalamu_alaikum': 'Esselamu Aleyküm,',
-    'welcome': 'Hoş Geldiniz!',
-    'sign_in': 'Giriş Yap',
-    'sign_in_subtitle': 'İlerlemenizi senkronize etmek için giriş yapın',
-    'active_badge': 'Aktif',
-    'quote_hardship': '"Şüphesiz zorlukla birlikte kolaylık vardır."',
-    'quote_hardship_ref': '— Kuran 94:5',
-    'muslim_user': 'Müslüman Kullanıcı',
-    'location_section': 'KONUM',
-    'hijri_section': 'HİCRİ TAKVİM',
-    'language_section': 'DİL',
-    'appearance_section': 'GÖRÜNÜM',
-    'notifications_section': 'BİLDİRİMLER',
-    'display_section': 'EKRAN',
-    'session_section': 'OTURUM',
-    'location_title': 'Namaz Konumu',
-    'location_subtitle': 'Doğru vakitler için şehrinizi ayarlayın',
-    'change': 'Değiştir',
-    'app_name': 'İslami Uygulama',
-    'version': 'Sürüm 2.5.0',
-    'quote_patience': '"Sabır ve namazla yardım isteyin."',
-    'quote_patience_ref': '— Kuran 2:45',
-    'tafsir': 'Tefsir',
-    'tilawat': 'Tilâvet',
-    'alarm': 'Alarm',
-
-    'location_updated_successfully': 'Konum başarıyla güncellendi',
-    'location_saved_successfully': 'Konum başarıyla kaydedildi',
-    'set_up_location': 'Konumu Ayarla',
-    'find_city_for_prayer_times': 'Namaz vakitleri için şehrinizi bulun',
-    'search_your_city': 'Şehrinizi arayın...',
-    'current_location': 'Mevcut Konum',
-    'use_current_location_gps': 'Mevcut Konumu Kullan (GPS)',
-    'detecting_your_location': 'Konumunuz tespit ediliyor...',
-    'location_permission_denied_title': 'Konum İzni Reddedildi',
-    'enable_gps_permission_desc': 'Lütfen cihazınızın ayarlarından GPS iznini etkinleştirin.',
-    'result': 'sonuç',
-    'found': 'bulundu',
-    'search': 'Ara',
-    'save': 'Kaydet',
-
-
-    'category': 'Kategori',
-    'all': 'Tümü',
-    'favorite': 'Favori',
-    'bookmark': 'Yer İşareti',
-    'search_duas': 'Dua ara...',
-    'no_bookmark_yet': 'Henüz yer işareti yok',
-    'no_bookmark_desc': 'Buraya kaydetmek için herhangi bir duadaki yer işareti simgesine dokunun',
-    'no_results_found': 'Sonuç bulunamadı',
-    'try_different_search': 'Farklı bir arama terimi deneyin',
-    'no_favorites_yet': 'Henüz favori yok',
-    'no_favorites_desc': 'Buraya kaydetmek için herhangi bir duadaki kalp simgesine dokunun',
-    'loading_duas': 'Dualar yükleniyor...',
-    'no_duas_found': 'Dua bulunamadı',
-    'no_duas_in_category': 'Bu kategoride dua yok',
-    'no_categories_found': 'Kategori bulunamadı',
-    'categories': 'Kategoriler',
-    'view_all': 'Tümünü gör',
-    'added_to_favorites': 'Favorilere Eklendi',
-    'removed_from_favorites': 'Favorilerden Kaldırıldı',
-    'added_to_bookmarked': 'Yer İşaretlerine Eklendi',
-    'removed_from_bookmark': 'Yer İşaretlerinden Kaldırıldı',
-    'reference': 'Kaynak',
-    'copied_to_clipboard': 'Panoya kopyalandı',
-    'sharing': 'Paylaşılıyor…',
-    'unfavorite': 'Favorilerden Çıkar',
-    'remove_bookmark': 'Yer İşaretini Kaldır',
-    'copy': 'Kopyala',
-    'share': 'Paylaş',
-    'copy_dua': 'Duayı Kopyala',
-    'share_dua': 'Duayı Paylaş',
-    'transliteration': 'Okunuş',
-    'translation': 'Çeviri',
-    'description': 'Açıklama',
-    'reference_label': 'KAYNAK',
-    'playing_recitation': 'Tilavet çalınıyor…',
-    'listen_to_recitation': 'Tilaveti dinle',
-    'duas_adhkar': 'Dualar & Zikirler',
-    'saved': 'Kaydedildi',
-    'search_duas_hint': 'Dua ara...',
-
-
-
-    'monday': 'Pazartesi',
-    'tuesday': 'Salı',
-    'wednesday': 'Çarşamba',
-    'thursday': 'Perşembe',
-    'friday': 'Cuma',
-    'saturday': 'Cumartesi',
-    'sunday': 'Pazar',
-
-    'january': 'Ocak',
-    'february': 'Şubat',
-    'march': 'Mart',
-    'april': 'Nisan',
-    'may_month': 'Mayıs',
-    'june': 'Haziran',
-    'july': 'Temmuz',
-    'august': 'Ağustos',
-    'september': 'Eylül',
-    'october': 'Ekim',
-    'november': 'Kasım',
-    'december': 'Aralık',
-
-    'hijri_ah': 'H',
-    'hijri_month_1':  'Muharrem',
-    'hijri_month_2':  'Safer',
-    'hijri_month_3':  'Rebiülevvel',
-    'hijri_month_4':  'Rebiülahir',
-    'hijri_month_5':  'Cemaziyelevvel',
-    'hijri_month_6':  'Cemaziyelahir',
-    'hijri_month_7':  'Recep',
-    'hijri_month_8':  'Şaban',
-    'hijri_month_9':  'Ramazan',
-    'hijri_month_10': 'Şevval',
-    'hijri_month_11': 'Zilkade',
-    'hijri_month_12': 'Zilhicce',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-  'id': {
-    'fajr': 'Subuh',       'dhuhr': 'Zuhur',        'asr': 'Ashar',
-    'maghrib': 'Magrib',   'isha': 'Isya',           'sunrise': 'Matahari Terbit',
-    'sunset': 'Matahari Terbenam','noon': 'Tengah Hari','tahajjud': 'Tahajud',
-    'ishraq': 'Isyrak',    'chasht': 'Dhuha',        'zawal': 'Zawal',
-    'awabin': 'Awwabin',   'iftar': 'Buka Puasa',    'sahri': 'Akhir Sahur',
-    'today': 'Hari Ini',   'tools': 'Alat',          'quran': 'Al-quran_tilawat',
-    'duas': 'Doa',         'menu': 'menu',           'settings': 'Pengaturan',
-    'profile': 'Profil',   'logout': 'Keluar',       'prayer_times': 'Waktu Shalat',
-    'salat_prayers': 'Shalat Wajib',
-    'prohibited_times': 'Waktu Terlarang',
-    'sawm_times': 'Waktu Puasa',
-    'nafal_prayers': 'Shalat Sunnah',
-    'active': 'Aktif',     'now': 'Sekarang',        'prohibited': 'Terlarang',
-    'locating': 'Mencari lokasi...',
-    'permission_denied': 'Izin ditolak',
-    'loading': 'Memuat...',
-    'your_toolkit': 'Toolkit Islami Anda',
-    'knowledge': 'Pengetahuan',
-    'learn_explore': 'Belajar & Jelajahi',
-    'amal': 'Amal',
-    'worship_reflect': 'Ibadah & Refleksi',
-    'utilities': 'Alat & Lainnya',
-    'tasbih': 'Tasbih',
-    'inspiration': 'Inspirasi',
-    'qibla': 'Kiblat',
-    'calendar': 'Kalender',
-    'notification': 'Notifikasi',
-    'masail': 'Masail',
-    'menu_title': 'menu',
-    'account': 'Akun',
-    'support': 'Dukungan',
-    'info': 'Info',
-    'session': 'Sesi',
-    'profile_subtitle': 'Lihat & edit profil Anda',
-    'settings_subtitle': 'Preferensi & konfigurasi aplikasi',
-    'contact_us': 'Hubungi Kami',
-    'contact_subtitle': 'Dapatkan bantuan dari tim kami',
-    'share_app': 'Bagikan Aplikasi',
-    'share_subtitle': 'Sebarkan kebaikan',
-    'rate_us': 'Beri Nilai',
-    'rate_subtitle': 'Ulasan Anda sangat berarti bagi kami',
-    'about_app': 'Tentang Aplikasi',
-    'about_subtitle': 'Lihat yang baru',
-    'sign_out': 'Keluar',
-    'sign_out_subtitle': 'Akhiri sesi Anda saat ini',
-    'assalamu_alaikum': 'Assalamu\'alaikum,',
-    'welcome': 'Selamat Datang!',
-    'sign_in': 'Masuk',
-    'sign_in_subtitle': 'Masuk untuk sinkronkan progres',
-    'active_badge': 'Aktif',
-    'quote_hardship': '"Sesungguhnya bersama kesulitan ada kemudahan."',
-    'quote_hardship_ref': '— quran_tilawat 94:5',
-    'muslim_user': 'Pengguna Muslim',
-    'location_section': 'LOKASI',
-    'hijri_section': 'KALENDER HIJRIYAH',
-    'language_section': 'BAHASA',
-    'appearance_section': 'TAMPILAN',
-    'notifications_section': 'NOTIFIKASI',
-    'display_section': 'LAYAR',
-    'session_section': 'SESI',
-    'location_title': 'Lokasi Shalat',
-    'location_subtitle': 'Atur kota Anda untuk waktu yang akurat',
-    'change': 'Ubah',
-    'app_name': 'Aplikasi Islam',
-    'version': 'Versi 2.5.0',
-    'quote_patience': '"Dan mintalah pertolongan dengan sabar dan shalat."',
-    'quote_patience_ref': '— quran_tilawat 2:45',
-
-    'location_updated_successfully': 'Lokasi berhasil diperbarui',
-    'location_saved_successfully': 'Lokasi berhasil disimpan',
-    'set_up_location': 'Atur Lokasi',
-    'find_city_for_prayer_times': 'Temukan kota Anda untuk waktu shalat',
-    'search_your_city': 'Cari kota Anda...',
-    'current_location': 'Lokasi Saat Ini',
-    'use_current_location_gps': 'Gunakan Lokasi Saat Ini (GPS)',
-    'detecting_your_location': 'Mendeteksi lokasi Anda...',
-    'location_permission_denied_title': 'Izin Lokasi Ditolak',
-    'enable_gps_permission_desc': 'Harap aktifkan izin GPS di pengaturan perangkat Anda.',
-    'result': 'hasil',
-    'found': 'ditemukan',
-    'search': 'Cari',
-    'save': 'Simpan',
-    'tafsir': 'Tafsir',
-    'tilawat': 'Tilawah',
-    'alarm': 'Alarm',
-
-    'category': 'Kategori',
-    'all': 'Semua',
-    'favorite': 'Favorit',
-    'bookmark': 'Penanda',
-    'search_duas': 'Cari doa...',
-    'no_bookmark_yet': 'Belum ada penanda',
-    'no_bookmark_desc': 'Ketuk ikon penanda pada doa mana pun untuk menyimpannya di sini',
-    'no_results_found': 'Tidak ada hasil',
-    'try_different_search': 'Coba kata kunci yang berbeda',
-    'no_favorites_yet': 'Belum ada favorit',
-    'no_favorites_desc': 'Ketuk hati pada doa mana pun untuk menyimpannya di sini',
-    'loading_duas': 'Memuat doa...',
-    'no_duas_found': 'Tidak ada doa ditemukan',
-    'no_duas_in_category': 'Tidak ada doa dalam kategori ini',
-    'no_categories_found': 'Tidak ada kategori ditemukan',
-    'categories': 'Kategori',
-    'view_all': 'Lihat semua',
-    'added_to_favorites': 'Ditambahkan ke Favorit',
-    'removed_from_favorites': 'Dihapus dari Favorit',
-    'added_to_bookmarked': 'Ditambahkan ke Penanda',
-    'removed_from_bookmark': 'Dihapus dari Penanda',
-    'reference': 'Referensi',
-    'copied_to_clipboard': 'Disalin ke clipboard',
-    'sharing': 'Membagikan…',
-    'unfavorite': 'Hapus Favorit',
-    'remove_bookmark': 'Hapus Penanda',
-    'copy': 'Salin',
-    'share': 'Bagikan',
-    'copy_dua': 'Salin Doa',
-    'share_dua': 'Bagikan Doa',
-    'transliteration': 'Transliterasi',
-    'translation': 'Terjemahan',
-    'description': 'Deskripsi',
-    'reference_label': 'REFERENSI',
-    'playing_recitation': 'Memainkan bacaan…',
-    'listen_to_recitation': 'Dengarkan bacaan',
-    'duas_adhkar': 'Doa & Dzikir',
-    'saved': 'Disimpan',
-    'search_duas_hint': 'Cari doa...',
-
-
-
-    'monday': 'Senin',
-    'tuesday': 'Selasa',
-    'wednesday': 'Rabu',
-    'thursday': 'Kamis',
-    'friday': 'Jumat',
-    'saturday': 'Sabtu',
-    'sunday': 'Minggu',
-
-    'january': 'Januari',
-    'february': 'Februari',
-    'march': 'Maret',
-    'april': 'April',
-    'may_month': 'Mei',
-    'june': 'Juni',
-    'july': 'Juli',
-    'august': 'Agustus',
-    'september': 'September',
-    'october': 'Oktober',
-    'november': 'November',
-    'december': 'Desember',
-
-    'hijri_ah': 'H',
-    'hijri_month_1':  'Muharram',
-    'hijri_month_2':  'Safar',
-    'hijri_month_3':  'Rabiul Awal',
-    'hijri_month_4':  'Rabiul Akhir',
-    'hijri_month_5':  'Jumadil Awal',
-    'hijri_month_6':  'Jumadil Akhir',
-    'hijri_month_7':  'Rajab',
-    'hijri_month_8':  'Syaban',
-    'hijri_month_9':  'Ramadan',
-    'hijri_month_10': 'Syawal',
-    'hijri_month_11': 'Zulkaidah',
-    'hijri_month_12': 'Zulhijjah',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-  'ms': {
-    'fajr': 'Subuh',       'dhuhr': 'Zohor',        'asr': 'Asar',
-    'maghrib': 'Maghrib',  'isha': 'Isyak',          'sunrise': 'Matahari Terbit',
-    'sunset': 'Matahari Terbenam','noon': 'Tengah Hari','tahajjud': 'Tahajud',
-    'ishraq': 'Isyraq',    'chasht': 'Dhuha',        'zawal': 'Zawal',
-    'awabin': 'Awwabin',   'iftar': 'Berbuka',       'sahri': 'Akhir Sahur',
-    'today': 'Hari Ini',   'tools': 'Alat',          'quran': 'Al-quran_tilawat',
-    'duas': 'Doa',         'menu': 'menu',           'settings': 'Tetapan',
-    'profile': 'Profil',   'logout': 'Log Keluar',   'prayer_times': 'Waktu Solat',
-    'salat_prayers': 'Solat Fardhu',
-    'prohibited_times': 'Waktu Larangan',
-    'sawm_times': 'Waktu Puasa',
-    'nafal_prayers': 'Solat Sunat',
-    'active': 'Aktif',     'now': 'Sekarang',        'prohibited': 'Dilarang',
-    'locating': 'Mencari lokasi...',
-    'permission_denied': 'Kebenaran ditolak',
-    'loading': 'Memuatkan...',
-    'your_toolkit': 'Toolkit Islam Anda',
-    'knowledge': 'Ilmu',
-    'learn_explore': 'Belajar & Teroka',
-    'amal': 'Amal',
-    'worship_reflect': 'Ibadah & Renungan',
-    'utilities': 'Alat & Lain-lain',
-    'tasbih': 'Tasbih',
-    'inspiration': 'Inspirasi',
-    'qibla': 'Kiblat',
-    'calendar': 'Kalendar',
-    'notification': 'Pemberitahuan',
-    'masail': 'Masail',
-    'menu_title': 'menu',
-    'account': 'Akaun',
-    'support': 'Sokongan',
-    'info': 'Maklumat',
-    'session': 'Sesi',
-    'profile_subtitle': 'Lihat & edit profil anda',
-    'settings_subtitle': 'Keutamaan & konfigurasi apl',
-    'contact_us': 'Hubungi Kami',
-    'contact_subtitle': 'Dapatkan bantuan daripada pasukan kami',
-    'share_app': 'Kongsi Apl',
-    'share_subtitle': 'Sebarkan kebaikan',
-    'rate_us': 'Nilaikan Kami',
-    'rate_subtitle': 'Ulasan anda amat bermakna bagi kami',
-    'about_app': 'Tentang Apl',
-    'about_subtitle': 'Lihat apa yang baharu',
-    'sign_out': 'Log Keluar',
-    'sign_out_subtitle': 'Tamatkan sesi semasa anda',
-    'assalamu_alaikum': 'Assalamualaikum,',
-    'welcome': 'Selamat Datang!',
-    'sign_in': 'Log Masuk',
-    'sign_in_subtitle': 'Log masuk untuk segerakkan kemajuan',
-    'active_badge': 'Aktif',
-    'quote_hardship': '"Sesungguhnya bersama kesukaran ada kemudahan."',
-    'quote_hardship_ref': '— quran_tilawat 94:5',
-    'muslim_user': 'Pengguna Muslim',
-    'location_section': 'LOKASI',
-    'hijri_section': 'KALENDAR HIJRI',
-    'language_section': 'BAHASA',
-    'appearance_section': 'PENAMPILAN',
-    'notifications_section': 'PEMBERITAHUAN',
-    'display_section': 'PAPARAN',
-    'session_section': 'SESI',
-    'location_title': 'Lokasi Solat',
-    'location_subtitle': 'Tetapkan bandar anda untuk waktu yang tepat',
-    'change': 'Tukar',
-    'app_name': 'Apl Islam',
-    'version': 'Versi 2.5.0',
-    'quote_patience': '"Dan mintalah pertolongan dengan sabar dan solat."',
-    'quote_patience_ref': '— quran_tilawat 2:45',
-
-    'location_updated_successfully': 'Lokasi berjaya dikemas kini',
-    'location_saved_successfully': 'Lokasi berjaya disimpan',
-    'set_up_location': 'Tetapkan Lokasi',
-    'find_city_for_prayer_times': 'Cari bandar anda untuk waktu solat',
-    'search_your_city': 'Cari bandar anda...',
-    'current_location': 'Lokasi Semasa',
-    'use_current_location_gps': 'Gunakan Lokasi Semasa (GPS)',
-    'detecting_your_location': 'Mengesan lokasi anda...',
-    'location_permission_denied_title': 'Kebenaran Lokasi Ditolak',
-    'enable_gps_permission_desc': 'Sila aktifkan kebenaran GPS dalam tetapan peranti anda.',
-    'result': 'keputusan',
-    'found': 'ditemui',
-    'search': 'Cari',
-    'save': 'Simpan',
-    'tafsir': 'Tafsir',
-    'tilawat': 'Tilawah',
-    'alarm': 'Penggera',
-
-    'category': 'Kategori',
-    'all': 'Semua',
-    'favorite': 'Kegemaran',
-    'bookmark': 'Penanda Buku',
-    'search_duas': 'Cari doa...',
-    'no_bookmark_yet': 'Tiada penanda buku lagi',
-    'no_bookmark_desc': 'Ketuk ikon penanda buku pada mana-mana doa untuk menyimpannya di sini',
-    'no_results_found': 'Tiada keputusan ditemui',
-    'try_different_search': 'Cuba istilah carian yang berbeza',
-    'no_favorites_yet': 'Tiada kegemaran lagi',
-    'no_favorites_desc': 'Ketuk hati pada mana-mana doa untuk menyimpannya di sini',
-    'loading_duas': 'Memuatkan doa...',
-    'no_duas_found': 'Tiada doa ditemui',
-    'no_duas_in_category': 'Tiada doa dalam kategori ini',
-    'no_categories_found': 'Tiada kategori ditemui',
-    'categories': 'Kategori',
-    'view_all': 'Lihat semua',
-    'added_to_favorites': 'Ditambah ke Kegemaran',
-    'removed_from_favorites': 'Dibuang dari Kegemaran',
-    'added_to_bookmarked': 'Ditambah ke Penanda Buku',
-    'removed_from_bookmark': 'Dibuang dari Penanda Buku',
-    'reference': 'Rujukan',
-    'copied_to_clipboard': 'Disalin ke papan klip',
-    'sharing': 'Berkongsi…',
-    'unfavorite': 'Buang Kegemaran',
-    'remove_bookmark': 'Buang Penanda Buku',
-    'copy': 'Salin',
-    'share': 'Kongsi',
-    'copy_dua': 'Salin Doa',
-    'share_dua': 'Kongsi Doa',
-    'transliteration': 'Transliterasi',
-    'translation': 'Terjemahan',
-    'description': 'Penerangan',
-    'reference_label': 'RUJUKAN',
-    'playing_recitation': 'Memainkan bacaan…',
-    'listen_to_recitation': 'Dengar bacaan',
-    'duas_adhkar': 'Doa & Zikir',
-    'saved': 'Disimpan',
-    'search_duas_hint': 'Cari doa...',
-
-
-
-    'monday': 'Isnin',
-    'tuesday': 'Selasa',
-    'wednesday': 'Rabu',
-    'thursday': 'Khamis',
-    'friday': 'Jumaat',
-    'saturday': 'Sabtu',
-    'sunday': 'Ahad',
-
-    'january': 'Januari',
-    'february': 'Februari',
-    'march': 'Mac',
-    'april': 'April',
-    'may_month': 'Mei',
-    'june': 'Jun',
-    'july': 'Julai',
-    'august': 'Ogos',
-    'september': 'September',
-    'october': 'Oktober',
-    'november': 'November',
-    'december': 'Disember',
-
-    'hijri_ah': 'H',
-    'hijri_month_1':  'Muharram',
-    'hijri_month_2':  'Safar',
-    'hijri_month_3':  'Rabiulawal',
-    'hijri_month_4':  'Rabiulakhir',
-    'hijri_month_5':  'Jamadilawal',
-    'hijri_month_6':  'Jamadilakhir',
-    'hijri_month_7':  'Rejab',
-    'hijri_month_8':  'Syaaban',
-    'hijri_month_9':  'Ramadan',
-    'hijri_month_10': 'Syawal',
-    'hijri_month_11': 'Zulkaedah',
-    'hijri_month_12': 'Zulhijjah',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-  'fr': {
-    'fajr': 'Fajr',        'dhuhr': 'Dhuhr',        'asr': 'Asr',
-    'maghrib': 'Maghrib',  'isha': 'Isha',           'sunrise': 'Lever du soleil',
-    'sunset': 'Coucher du soleil','noon': 'Midi',    'tahajjud': 'Tahajjud',
-    'ishraq': 'Ishraq',    'chasht': 'Dhuha',        'zawal': 'Zawal',
-    'awabin': 'Awabin',    'iftar': 'Iftar',         'sahri': 'Fin du Sahri',
-    'today': "Aujourd'hui",'tools': 'Outils',        'quran': 'Coran',
-    'duas': 'Douas',       'menu': 'menu',           'settings': 'Paramètres',
-    'profile': 'Profil',   'logout': 'Déconnexion',  'prayer_times': 'Heures de prière',
-    'salat_prayers': 'Prières obligatoires',
-    'prohibited_times': 'Heures interdites',
-    'sawm_times': 'Heures de jeûne',
-    'nafal_prayers': 'Prières surérogatoires',
-    'active': 'Actif',     'now': 'Maintenant',      'prohibited': 'Interdit',
-    'locating': 'Localisation...',
-    'permission_denied': 'Permission refusée',
-    'loading': 'Chargement...',
-    'your_toolkit': 'Votre boîte à outils islamique',
-    'knowledge': 'Connaissance',
-    'learn_explore': 'Apprendre & Explorer',
-    'amal': 'Actions',
-    'worship_reflect': 'Adoration & Réflexion',
-    'utilities': 'Outils & Plus',
-    'tasbih': 'Tasbih',
-    'inspiration': 'Inspiration',
-    'qibla': 'Qibla',
-    'calendar': 'Calendrier',
-    'notification': 'Notification',
-    'masail': 'Masâil',
-    'menu_title': 'menu',
-    'account': 'Compte',
-    'support': 'Assistance',
-    'info': 'Infos',
-    'session': 'Session',
-    'profile_subtitle': 'Voir et modifier votre profil',
-    'settings_subtitle': 'Préférences et configuration',
-    'contact_us': 'Nous contacter',
-    'contact_subtitle': 'Obtenez de l\'aide de notre équipe',
-    'share_app': 'Partager l\'application',
-    'share_subtitle': 'Partagez le bien',
-    'rate_us': 'Notez-nous',
-    'rate_subtitle': 'Votre avis compte beaucoup',
-    'about_app': 'À propos',
-    'about_subtitle': 'Découvrez les nouveautés',
-    'sign_out': 'Déconnexion',
-    'sign_out_subtitle': 'Terminer votre session en cours',
-    'assalamu_alaikum': 'Assalamou Alaikoum,',
-    'welcome': 'Bienvenue !',
-    'sign_in': 'Se connecter',
-    'sign_in_subtitle': 'Connectez-vous pour synchroniser',
-    'active_badge': 'Actif',
-    'quote_hardship': '"Certes, avec la difficulté vient la facilité."',
-    'quote_hardship_ref': '— Coran 94:5',
-    'muslim_user': 'Utilisateur Musulman',
-    'location_section': 'LOCALISATION',
-    'hijri_section': 'CALENDRIER HÉGIRIEN',
-    'language_section': 'LANGUE',
-    'appearance_section': 'APPARENCE',
-    'notifications_section': 'NOTIFICATIONS',
-    'display_section': 'AFFICHAGE',
-    'session_section': 'SESSION',
-    'location_title': 'Lieu de prière',
-    'location_subtitle': 'Définissez votre ville pour des horaires précis',
-    'change': 'Modifier',
-    'app_name': 'Application Islamique',
-    'version': 'Version 2.5.0',
-    'quote_patience': '"Cherchez aide par la patience et la prière."',
-    'quote_patience_ref': '— Coran 2:45',
-
-    'location_updated_successfully': 'Localisation mise à jour avec succès',
-    'location_saved_successfully': 'Localisation enregistrée avec succès',
-    'set_up_location': 'Configurer la localisation',
-    'find_city_for_prayer_times': 'Trouvez votre ville pour les horaires de prière',
-    'search_your_city': 'Rechercher votre ville...',
-    'current_location': 'Position actuelle',
-    'use_current_location_gps': 'Utiliser la position actuelle (GPS)',
-    'detecting_your_location': 'Détection de votre position...',
-    'location_permission_denied_title': 'Permission de localisation refusée',
-    'enable_gps_permission_desc': 'Veuillez activer l\'autorisation GPS dans les paramètres de votre appareil.',
-    'result': 'résultat',
-    'found': 'trouvé',
-    'search': 'Rechercher',
-    'save': 'Enregistrer',
-    'tafsir': 'Tafsir',
-    'tilawat': 'Récitation',
-    'alarm': 'Alarme',
-
-    'category': 'Catégorie',
-    'all': 'Tout',
-    'favorite': 'Favori',
-    'bookmark': 'Signet',
-    'search_duas': 'Rechercher des douas...',
-    'no_bookmark_yet': 'Aucun signet pour l\'instant',
-    'no_bookmark_desc': 'Appuyez sur l\'icône signet d\'une doua pour la sauvegarder ici',
-    'no_results_found': 'Aucun résultat trouvé',
-    'try_different_search': 'Essayez un autre terme de recherche',
-    'no_favorites_yet': 'Aucun favori pour l\'instant',
-    'no_favorites_desc': 'Appuyez sur le cœur d\'une doua pour la sauvegarder ici',
-    'loading_duas': 'Chargement des douas...',
-    'no_duas_found': 'Aucune doua trouvée',
-    'no_duas_in_category': 'Aucune doua dans cette catégorie',
-    'no_categories_found': 'Aucune catégorie trouvée',
-    'categories': 'Catégories',
-    'view_all': 'Voir tout',
-    'added_to_favorites': 'Ajouté aux favoris',
-    'removed_from_favorites': 'Retiré des favoris',
-    'added_to_bookmarked': 'Ajouté aux signets',
-    'removed_from_bookmark': 'Retiré des signets',
-    'reference': 'Référence',
-    'copied_to_clipboard': 'Copié dans le presse-papiers',
-    'sharing': 'Partage en cours…',
-    'unfavorite': 'Retirer des favoris',
-    'remove_bookmark': 'Supprimer le signet',
-    'copy': 'Copier',
-    'share': 'Partager',
-    'copy_dua': 'Copier la doua',
-    'share_dua': 'Partager la doua',
-    'transliteration': 'Translittération',
-    'translation': 'Traduction',
-    'description': 'Description',
-    'reference_label': 'RÉFÉRENCE',
-    'playing_recitation': 'Lecture en cours…',
-    'listen_to_recitation': 'Écouter la récitation',
-    'duas_adhkar': 'Douas & Adhkâr',
-    'saved': 'Enregistré',
-    'search_duas_hint': 'Rechercher des douas...',
-
-
-    'monday': 'Lundi',
-    'tuesday': 'Mardi',
-    'wednesday': 'Mercredi',
-    'thursday': 'Jeudi',
-    'friday': 'Vendredi',
-    'saturday': 'Samedi',
-    'sunday': 'Dimanche',
-
-    'january': 'Janvier',
-    'february': 'Février',
-    'march': 'Mars',
-    'april': 'Avril',
-    'may_month': 'Mai',
-    'june': 'Juin',
-    'july': 'Juillet',
-    'august': 'Août',
-    'september': 'Septembre',
-    'october': 'Octobre',
-    'november': 'Novembre',
-    'december': 'Décembre',
-
-    'hijri_ah': 'H',
-    'hijri_month_1':  'Mouharram',
-    'hijri_month_2':  'Safar',
-    'hijri_month_3':  'Rabi\' al-Awwal',
-    'hijri_month_4':  'Rabi\' al-Thani',
-    'hijri_month_5':  'Joumada al-Awwal',
-    'hijri_month_6':  'Joumada al-Thani',
-    'hijri_month_7':  'Rajab',
-    'hijri_month_8':  'Chaabane',
-    'hijri_month_9':  'Ramadan',
-    'hijri_month_10': 'Chawwal',
-    'hijri_month_11': 'Dhou al-Qi\'da',
-    'hijri_month_12': 'Dhou al-Hijja',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-  'de': {
-    'fajr': 'Fajr',        'dhuhr': 'Dhuhr',        'asr': 'Asr',
-    'maghrib': 'Maghrib',  'isha': 'Isha',           'sunrise': 'Sonnenaufgang',
-    'sunset': 'Sonnenuntergang','noon': 'Mittagszeit','tahajjud': 'Tahajjud',
-    'ishraq': 'Ishraq',    'chasht': 'Duha',         'zawal': 'Zawal',
-    'awabin': 'Awabin',    'iftar': 'Iftar',         'sahri': 'Sahri-Ende',
-    'today': 'Heute',      'tools': 'Werkzeuge',     'quran': 'Koran',
-    'duas': 'duas',        'menu': 'Menü',           'settings': 'Einstellungen',
-    'profile': 'Profil',   'logout': 'Abmelden',     'prayer_times': 'Gebetszeiten',
-    'salat_prayers': 'Pflichtgebete',
-    'prohibited_times': 'Verbotene Zeiten',
-    'sawm_times': 'Fastenzeiten',
-    'nafal_prayers': 'Freiwillige Gebete',
-    'active': 'Aktiv',     'now': 'Jetzt',           'prohibited': 'Verboten',
-    'locating': 'Standort wird ermittelt...',
-    'permission_denied': 'Berechtigung verweigert',
-    'loading': 'Lädt...',
-    'your_toolkit': 'Dein islamisches Toolkit',
-    'knowledge': 'Wissen',
-    'learn_explore': 'Lernen & Entdecken',
-    'amal': 'Handlungen',
-    'worship_reflect': 'Gottesdienst & Nachdenken',
-    'utilities': 'Werkzeuge & Mehr',
-    'tasbih': 'Tasbih',
-    'inspiration': 'Inspiration',
-    'qibla': 'Qibla',
-    'calendar': 'Kalender',
-    'notification': 'Benachrichtigung',
-    'masail': 'Masāʾil',
-    'menu_title': 'Menü',
-    'account': 'Konto',
-    'support': 'Support',
-    'info': 'Info',
-    'session': 'Sitzung',
-    'profile_subtitle': 'Profil anzeigen und bearbeiten',
-    'settings_subtitle': 'App-Einstellungen und Konfiguration',
-    'contact_us': 'Kontakt',
-    'contact_subtitle': 'Hilfe von unserem Team erhalten',
-    'share_app': 'App teilen',
-    'share_subtitle': 'Gutes verbreiten',
-    'rate_us': 'Bewerte uns',
-    'rate_subtitle': 'Deine Bewertung bedeutet uns viel',
-    'about_app': 'Über die App',
-    'about_subtitle': 'Neuigkeiten entdecken',
-    'sign_out': 'Abmelden',
-    'sign_out_subtitle': 'Aktuelle Sitzung beenden',
-    'assalamu_alaikum': 'Assalamu Alaikum,',
-    'welcome': 'Willkommen!',
-    'sign_in': 'Anmelden',
-    'sign_in_subtitle': 'Anmelden um Fortschritt zu synchronisieren',
-    'active_badge': 'Aktiv',
-    'quote_hardship': '"Wahrlich, mit der Schwierigkeit kommt Erleichterung."',
-    'quote_hardship_ref': '— Koran 94:5',
-    'muslim_user': 'Muslimischer Nutzer',
-    'location_section': 'STANDORT',
-    'hijri_section': 'HIJRI-KALENDER',
-    'language_section': 'SPRACHE',
-    'appearance_section': 'ERSCHEINUNGSBILD',
-    'notifications_section': 'BENACHRICHTIGUNGEN',
-    'display_section': 'ANZEIGE',
-    'session_section': 'SITZUNG',
-    'location_title': 'Gebetsort',
-    'location_subtitle': 'Legen Sie Ihre Stadt für genaue Zeiten fest',
-    'change': 'Ändern',
-    'app_name': 'Islamische App',
-    'version': 'Version 2.5.0',
-    'quote_patience': '"Sucht Hilfe durch Geduld und Gebet."',
-    'quote_patience_ref': '— Koran 2:45',
-
-    'location_updated_successfully': 'Standort erfolgreich aktualisiert',
-    'location_saved_successfully': 'Standort erfolgreich gespeichert',
-    'set_up_location': 'Standort einrichten',
-    'find_city_for_prayer_times': 'Finden Sie Ihre Stadt für Gebetszeiten',
-    'search_your_city': 'Stadt suchen...',
-    'current_location': 'Aktueller Standort',
-    'use_current_location_gps': 'Aktuellen Standort verwenden (GPS)',
-    'detecting_your_location': 'Standort wird ermittelt...',
-    'location_permission_denied_title': 'Standortberechtigung verweigert',
-    'enable_gps_permission_desc': 'Bitte aktivieren Sie die GPS-Berechtigung in den Geräteeinstellungen.',
-    'result': 'Ergebnis',
-    'found': 'gefunden',
-    'search': 'Suchen',
-    'save': 'Speichern',
-    'tafsir': 'Tafsir',
-    'tilawat': 'Rezitation',
-    'alarm': 'Alarm',
-
-    'category': 'Catégorie',
-    'all': 'Tout',
-    'favorite': 'Favori',
-    'bookmark': 'Signet',
-    'search_duas': 'Rechercher des douas...',
-    'no_bookmark_yet': 'Aucun signet pour l\'instant',
-    'no_bookmark_desc': 'Appuyez sur l\'icône signet d\'une doua pour la sauvegarder ici',
-    'no_results_found': 'Aucun résultat trouvé',
-    'try_different_search': 'Essayez un autre terme de recherche',
-    'no_favorites_yet': 'Aucun favori pour l\'instant',
-    'no_favorites_desc': 'Appuyez sur le cœur d\'une doua pour la sauvegarder ici',
-    'loading_duas': 'Chargement des douas...',
-    'no_duas_found': 'Aucune doua trouvée',
-    'no_duas_in_category': 'Aucune doua dans cette catégorie',
-    'no_categories_found': 'Aucune catégorie trouvée',
-    'categories': 'Catégories',
-    'view_all': 'Voir tout',
-    'added_to_favorites': 'Ajouté aux favoris',
-    'removed_from_favorites': 'Retiré des favoris',
-    'added_to_bookmarked': 'Ajouté aux signets',
-    'removed_from_bookmark': 'Retiré des signets',
-    'reference': 'Référence',
-    'copied_to_clipboard': 'Copié dans le presse-papiers',
-    'sharing': 'Partage en cours…',
-    'unfavorite': 'Retirer des favoris',
-    'remove_bookmark': 'Supprimer le signet',
-    'copy': 'Copier',
-    'share': 'Partager',
-    'copy_dua': 'Copier la doua',
-    'share_dua': 'Partager la doua',
-    'transliteration': 'Translittération',
-    'translation': 'Traduction',
-    'description': 'Description',
-    'reference_label': 'RÉFÉRENCE',
-    'playing_recitation': 'Lecture en cours…',
-    'listen_to_recitation': 'Écouter la récitation',
-    'duas_adhkar': 'Douas & Adhkâr',
-    'saved': 'Enregistré',
-    'search_duas_hint': 'duas suchen...',
-
-
-    'monday': 'Montag',
-    'tuesday': 'Dienstag',
-    'wednesday': 'Mittwoch',
-    'thursday': 'Donnerstag',
-    'friday': 'Freitag',
-    'saturday': 'Samstag',
-    'sunday': 'Sonntag',
-
-    'january': 'Januar',
-    'february': 'Februar',
-    'march': 'März',
-    'april': 'April',
-    'may_month': 'Mai',
-    'june': 'Juni',
-    'july': 'Juli',
-    'august': 'August',
-    'september': 'September',
-    'october': 'Oktober',
-    'november': 'November',
-    'december': 'Dezember',
-
-    'hijri_ah': 'n. H.',
-    'hijri_month_1':  'Muharram',
-    'hijri_month_2':  'Safar',
-    'hijri_month_3':  'Rabi\' al-Awwal',
-    'hijri_month_4':  'Rabi\' al-Thani',
-    'hijri_month_5':  'Dschumada al-Awwal',
-    'hijri_month_6':  'Dschumada al-Thani',
-    'hijri_month_7':  'Radschab',
-    'hijri_month_8':  'Schaban',
-    'hijri_month_9':  'Ramadan',
-    'hijri_month_10': 'Schawwal',
-    'hijri_month_11': 'Dhu l-Qa\'da',
-    'hijri_month_12': 'Dhu l-Hijja',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-  'ru': {
-    'fajr': 'Фаджр',       'dhuhr': 'Зухр',         'asr': 'Аср',
-    'maghrib': 'Магриб',   'isha': 'Иша',            'sunrise': 'Восход',
-    'sunset': 'Закат',     'noon': 'Полдень',        'tahajjud': 'Тахаджуд',
-    'ishraq': 'Ишрак',     'chasht': 'Духа',         'zawal': 'Заваль',
-    'awabin': 'Аввабин',   'iftar': 'Ифтар',         'sahri': 'Конец сухура',
-    'today': 'Сегодня',    'tools': 'Инструменты',   'quran': 'Коран',
-    'duas': 'Дуа',         'menu': 'Меню',           'settings': 'Настройки',
-    'profile': 'Профиль',  'logout': 'Выйти',        'prayer_times': 'Время молитв',
-    'salat_prayers': 'Обязательные молитвы',
-    'prohibited_times': 'Запрещённое время',
-    'sawm_times': 'Время поста',
-    'nafal_prayers': 'Дополнительные молитвы',
-    'active': 'Активно',   'now': 'Сейчас',          'prohibited': 'Запрещено',
-    'locating': 'Определение местоположения...',
-    'permission_denied': 'В разрешении отказано',
-    'loading': 'Загрузка...',
-    'your_toolkit': 'Ваш исламский набор инструментов',
-    'knowledge': 'Знания',
-    'learn_explore': 'Учиться и исследовать',
-    'amal': 'Деяния',
-    'worship_reflect': 'Поклонение и размышление',
-    'utilities': 'Инструменты и прочее',
-    'tasbih': 'Тасбих',
-    'inspiration': 'Вдохновение',
-    'qibla': 'Кибла',
-    'calendar': 'Календарь',
-    'notification': 'Уведомление',
-    'masail': 'Масаил',
-    'menu_title': 'Меню',
-    'account': 'Аккаунт',
-    'support': 'Поддержка',
-    'info': 'Инфо',
-    'session': 'Сессия',
-    'profile_subtitle': 'Просмотр и редактирование профиля',
-    'settings_subtitle': 'Настройки и конфигурация приложения',
-    'contact_us': 'Связаться с нами',
-    'contact_subtitle': 'Получить помощь от нашей команды',
-    'share_app': 'Поделиться приложением',
-    'share_subtitle': 'Распространяйте добро',
-    'rate_us': 'Оценить нас',
-    'rate_subtitle': 'Ваш отзыв очень важен для нас',
-    'about_app': 'О приложении',
-    'about_subtitle': 'Смотрите, что нового',
-    'sign_out': 'Выйти',
-    'sign_out_subtitle': 'Завершить текущую сессию',
-    'assalamu_alaikum': 'Ассаляму Алейкум,',
-    'welcome': 'Добро пожаловать!',
-    'sign_in': 'Войти',
-    'sign_in_subtitle': 'Войдите для синхронизации прогресса',
-    'active_badge': 'Активно',
-    'quote_hardship': '"Поистине, вместе с трудностью — облегчение."',
-    'quote_hardship_ref': '— Коран 94:5',
-    'muslim_user': 'Мусульманский пользователь',
-    'location_section': 'МЕСТОПОЛОЖЕНИЕ',
-    'hijri_section': 'ХИДЖРСКИЙ КАЛЕНДАРЬ',
-    'language_section': 'ЯЗЫК',
-    'appearance_section': 'ВНЕШНИЙ ВИД',
-    'notifications_section': 'УВЕДОМЛЕНИЯ',
-    'display_section': 'ДИСПЛЕЙ',
-    'session_section': 'СЕССИЯ',
-    'location_title': 'Место молитвы',
-    'location_subtitle': 'Укажите город для точного времени',
-    'change': 'Изменить',
-    'app_name': 'Исламское приложение',
-    'version': 'Версия 2.5.0',
-    'quote_patience': '"Ищите помощи в терпении и молитве."',
-    'quote_patience_ref': '— Коран 2:45',
-
-    'location_updated_successfully': 'Местоположение успешно обновлено',
-    'location_saved_successfully': 'Местоположение успешно сохранено',
-    'set_up_location': 'Настроить местоположение',
-    'find_city_for_prayer_times': 'Найдите свой город для времени молитв',
-    'search_your_city': 'Поиск города...',
-    'current_location': 'Текущее местоположение',
-    'use_current_location_gps': 'Использовать текущее местоположение (GPS)',
-    'detecting_your_location': 'Определение вашего местоположения...',
-    'location_permission_denied_title': 'Доступ к местоположению запрещён',
-    'enable_gps_permission_desc': 'Пожалуйста, включите разрешение GPS в настройках устройства.',
-    'result': 'результат',
-    'found': 'найдено',
-    'search': 'Поиск',
-    'save': 'Сохранить',
-    'tafsir': 'Тафсир',
-    'tilawat': 'Тилават',
-    'alarm': 'Будильник',
-
-    'category': 'Категория',
-    'all': 'Все',
-    'favorite': 'Избранное',
-    'bookmark': 'Закладка',
-    'search_duas': 'Поиск дуа...',
-    'no_bookmark_yet': 'Закладок пока нет',
-    'no_bookmark_desc': 'Нажмите на значок закладки у любого дуа, чтобы сохранить его здесь',
-    'no_results_found': 'Ничего не найдено',
-    'try_different_search': 'Попробуйте другой поисковый запрос',
-    'no_favorites_yet': 'Избранных пока нет',
-    'no_favorites_desc': 'Нажмите на сердечко у любого дуа, чтобы сохранить его здесь',
-    'loading_duas': 'Загрузка дуа...',
-    'no_duas_found': 'Дуа не найдены',
-    'no_duas_in_category': 'В этой категории нет дуа',
-    'no_categories_found': 'Категории не найдены',
-    'categories': 'Категории',
-    'view_all': 'Смотреть все',
-    'added_to_favorites': 'Добавлено в избранное',
-    'removed_from_favorites': 'Удалено из избранного',
-    'added_to_bookmarked': 'Добавлено в закладки',
-    'removed_from_bookmark': 'Удалено из закладок',
-    'reference': 'Источник',
-    'copied_to_clipboard': 'Скопировано в буфер обмена',
-    'sharing': 'Отправка…',
-    'unfavorite': 'Убрать из избранного',
-    'remove_bookmark': 'Удалить закладку',
-    'copy': 'Копировать',
-    'share': 'Поделиться',
-    'copy_dua': 'Копировать дуа',
-    'share_dua': 'Поделиться дуа',
-    'transliteration': 'Транслитерация',
-    'translation': 'Перевод',
-    'description': 'Описание',
-    'reference_label': 'ИСТОЧНИК',
-    'playing_recitation': 'Воспроизведение чтения…',
-    'listen_to_recitation': 'Слушать чтение',
-    'duas_adhkar': 'Дуа и Азкар',
-    'saved': 'Сохранено',
-    'search_duas_hint': 'Поиск дуа...',
-
-
-
-    'monday': 'Понедельник',
-    'tuesday': 'Вторник',
-    'wednesday': 'Среда',
-    'thursday': 'Четверг',
-    'friday': 'Пятница',
-    'saturday': 'Суббота',
-    'sunday': 'Воскресенье',
-
-    'january': 'Январь',
-    'february': 'Февраль',
-    'march': 'Март',
-    'april': 'Апрель',
-    'may_month': 'Май',
-    'june': 'Июнь',
-    'july': 'Июль',
-    'august': 'Август',
-    'september': 'Сентябрь',
-    'october': 'Октябрь',
-    'november': 'Ноябрь',
-    'december': 'Декабрь',
-
-    'hijri_ah': 'г.х.',
-    'hijri_month_1':  'Мухаррам',
-    'hijri_month_2':  'Сафар',
-    'hijri_month_3':  'Раби аль-Авваль',
-    'hijri_month_4':  'Раби ас-Сани',
-    'hijri_month_5':  'Джумада аль-Авваль',
-    'hijri_month_6':  'Джумада ас-Сани',
-    'hijri_month_7':  'Раджаб',
-    'hijri_month_8':  'Шаабан',
-    'hijri_month_9':  'Рамадан',
-    'hijri_month_10': 'Шавваль',
-    'hijri_month_11': 'Зуль-каада',
-    'hijri_month_12': 'Зуль-хиджа',
-
-    '0': '0',
-    '1': '1',
-    '2': '2',
-    '3': '3',
-    '4': '4',
-    '5': '5',
-    '6': '6',
-    '7': '7',
-    '8': '8',
-    '9': '9',
-  },
-};
-
-class AppLocalizations {
-  final String languageCode;
-
-  const AppLocalizations(this.languageCode);
-
-  String translate(String key) {
-    return _translations[languageCode]?[key] ??
-        _translations['en']?[key] ??
-        key;
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_ur.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  String get fajr    => translate('fajr');
-  String get dhuhr   => translate('dhuhr');
-  String get asr     => translate('asr');
-  String get maghrib => translate('maghrib');
-  String get isha    => translate('isha');
-  String get sunrise => translate('sunrise');
-  String get sunset  => translate('sunset');
-  String get noon    => translate('noon');
-  String get tahajjud=> translate('tahajjud');
-  String get ishraq  => translate('ishraq');
-  String get chasht  => translate('chasht');
-  String get zawal   => translate('zawal');
-  String get awabin  => translate('awabin');
-  String get iftar   => translate('iftar');
-  String get sahri   => translate('sahri');
-  String get today   => translate('today');
-  String get tools   => translate('tools');
-  String get quran   => translate('quran');
-  String get duas    => translate('duas');
-  String get menu    => translate('menu');
-  String get settings=> translate('settings');
-  String get profile => translate('profile');
-  String get logout  => translate('logout');
-  String get prayerTimes    => translate('prayer_times');
-  String get salatPrayers   => translate('salat_prayers');
-  String get prohibitedTimes=> translate('prohibited_times');
-  String get sawmTimes      => translate('sawm_times');
-  String get nafalPrayers   => translate('nafal_prayers');
-  String get active  => translate('active');
-  String get now     => translate('now');
-  String get prohibited     => translate('prohibited');
-  String get locating       => translate('locating');
-  String get permissionDenied=> translate('permission_denied');
-  String get loading => translate('loading');
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
-  String get monday => translate('monday');
-  String get tuesday => translate('tuesday');
-  String get wednesday => translate('wednesday');
-  String get thursday => translate('thursday');
-  String get friday => translate('friday');
-  String get saturday => translate('saturday');
-  String get sunday => translate('sunday');
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
-  String get yourToolkit        => translate('your_toolkit');
-  String get knowledge          => translate('knowledge');
-  String get learnExplore       => translate('learn_explore');
-  String get amal               => translate('amal');
-  String get worshipReflect     => translate('worship_reflect');
-  String get utilities          => translate('utilities');
-  String get tasbih             => translate('tasbih');
-  String get inspiration        => translate('inspiration');
-  String get qibla              => translate('qibla');
-  String get calendar           => translate('calendar');
-  String get notification       => translate('notification');
-  String get masail             => translate('masail');
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
+    Locale('en'),
+    Locale('fr'),
+    Locale('id'),
+    Locale('ms'),
+    Locale('ru'),
+    Locale('tr'),
+    Locale('ur'),
+  ];
 
-  String get menuTitle          => translate('menu_title');
-  String get account            => translate('account');
-  String get support            => translate('support');
-  String get info               => translate('info');
-  String get sessionLabel       => translate('session');
-  String get profileSubtitle    => translate('profile_subtitle');
-  String get settingsSubtitle   => translate('settings_subtitle');
-  String get contactUs          => translate('contact_us');
-  String get contactSubtitle    => translate('contact_subtitle');
-  String get shareApp           => translate('share_app');
-  String get shareSubtitle      => translate('share_subtitle');
-  String get rateUs             => translate('rate_us');
-  String get rateSubtitle       => translate('rate_subtitle');
-  String get aboutApp           => translate('about_app');
-  String get aboutSubtitle      => translate('about_subtitle');
-  String get signOut            => translate('sign_out');
-  String get signOutSubtitle    => translate('sign_out_subtitle');
-  String get assalamuAlaikum    => translate('assalamu_alaikum');
-  String get welcome            => translate('welcome');
-  String get signIn             => translate('sign_in');
-  String get signInSubtitle     => translate('sign_in_subtitle');
-  String get activeBadge        => translate('active_badge');
-  String get quoteHardship      => translate('quote_hardship');
-  String get quoteHardshipRef   => translate('quote_hardship_ref');
-  String get muslimUser         => translate('muslim_user');
+  /// No description provided for @fajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get fajr;
 
-  String get locationSection    => translate('location_section');
-  String get hijriSection       => translate('hijri_section');
-  String get languageSection    => translate('language_section');
-  String get appearanceSection  => translate('appearance_section');
-  String get notificationsSection => translate('notifications_section');
-  String get displaySection     => translate('display_section');
-  String get sessionSection     => translate('session_section');
-  String get locationTitle      => translate('location_title');
-  String get locationSubtitle   => translate('location_subtitle');
-  String get change             => translate('change');
-  String get appName            => translate('app_name');
-  String get version            => translate('version');
-  String get quotePatience      => translate('quote_patience');
-  String get quotePatienceRef   => translate('quote_patience_ref');
+  /// No description provided for @dhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get dhuhr;
 
-  String get january => translate('january');
-  String get february => translate('february');
-  String get march => translate('march');
-  String get april => translate('april');
-  String get mayMonth => translate('may_month');
-  String get june => translate('june');
-  String get july => translate('july');
-  String get august => translate('august');
-  String get september => translate('september');
-  String get october => translate('october');
-  String get november => translate('november');
-  String get december => translate('december');
+  /// No description provided for @asr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get asr;
 
-  String get zero => translate('0');
-  String get one => translate('1');
-  String get two => translate('2');
-  String get three => translate('3');
-  String get four => translate('4');
-  String get five => translate('5');
-  String get six => translate('6');
-  String get seven => translate('7');
-  String get eight => translate('8');
-  String get nine => translate('9');
+  /// No description provided for @maghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get maghrib;
 
-  String get category              => translate('category');
-  String get all                   => translate('all');
-  String get favorite              => translate('favorite');
-  String get bookmark              => translate('bookmark');
-  String get searchDuas            => translate('search_duas');
-  String get noBookmarkYet         => translate('no_bookmark_yet');
-  String get noBookmarkDesc        => translate('no_bookmark_desc');
-  String get noResultsFound        => translate('no_results_found');
-  String get tryDifferentSearch    => translate('try_different_search');
-  String get noFavoritesYet        => translate('no_favorites_yet');
-  String get noFavoritesDesc       => translate('no_favorites_desc');
-  String get loadingDuas           => translate('loading_duas');
-  String get noDuasFound           => translate('no_duas_found');
-  String get noDuasInCategory      => translate('no_duas_in_category');
-  String get noCategoriesFound     => translate('no_categories_found');
-  String get categories            => translate('categories');
-  String get viewAll               => translate('view_all');
-  String get addedToFavorites      => translate('added_to_favorites');
-  String get removedFromFavorites  => translate('removed_from_favorites');
-  String get addedToBookmarked     => translate('added_to_bookmarked');
-  String get removedFromBookmark   => translate('removed_from_bookmark');
-  String get reference             => translate('reference');
-  String get copiedToClipboard     => translate('copied_to_clipboard');
-  String get sharing               => translate('sharing');
-  String get unfavorite            => translate('unfavorite');
-  String get removeBookmark        => translate('remove_bookmark');
-  String get copy                  => translate('copy');
-  String get share                 => translate('share');
-  String get copyDua               => translate('copy_dua');
-  String get shareDua              => translate('share_dua');
-  String get transliteration       => translate('transliteration');
-  String get translation           => translate('translation');
-  String get description           => translate('description');
-  String get referenceLabel        => translate('reference_label');
-  String get playingRecitation     => translate('playing_recitation');
-  String get listenToRecitation    => translate('listen_to_recitation');
-  String get duasAdhkar            => translate('duas_adhkar');
-  String get saved                 => translate('saved');
-  String get searchDuasHint => translate('search_duas_hint');
+  /// No description provided for @isha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get isha;
 
-  String get locationUpdatedSuccessfully => translate('location_updated_successfully');
-  String get locationSavedSuccessfully   => translate('location_saved_successfully');
-  String get setUpLocation               => translate('set_up_location');
-  String get findCityForPrayerTimes      => translate('find_city_for_prayer_times');
-  String get searchYourCity              => translate('search_your_city');
-  String get currentLocation             => translate('current_location');
-  String get useCurrentLocationGps       => translate('use_current_location_gps');
-  String get detectingYourLocation       => translate('detecting_your_location');
-  String get locationPermissionDeniedTitle => translate('location_permission_denied_title');
-  String get enableGpsPermissionDesc     => translate('enable_gps_permission_desc');
-  String get result                      => translate('result');
-  String get found                       => translate('found');
-  String get search                      => translate('search');
-  String get save                        => translate('save');
-  String get tafsir                      => translate('tafsir');
-  String get tilawat                     => translate('tilawat');
-  String get alarm                       => translate('alarm');
+  /// No description provided for @sunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get sunrise;
 
+  /// No description provided for @sunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get sunset;
 
+  /// No description provided for @noon.
+  ///
+  /// In en, this message translates to:
+  /// **'Noon'**
+  String get noon;
 
-  bool get isRtl =>
-      supportedLanguages.firstWhere((l) => l.code == languageCode,
-          orElse: () => supportedLanguages.first).isRtl;
+  /// No description provided for @tahajjud.
+  ///
+  /// In en, this message translates to:
+  /// **'Tahajjud'**
+  String get tahajjud;
+
+  /// No description provided for @ishraq.
+  ///
+  /// In en, this message translates to:
+  /// **'Ishraq'**
+  String get ishraq;
+
+  /// No description provided for @chasht.
+  ///
+  /// In en, this message translates to:
+  /// **'Chasht'**
+  String get chasht;
+
+  /// No description provided for @zawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Zawal'**
+  String get zawal;
+
+  /// No description provided for @awabin.
+  ///
+  /// In en, this message translates to:
+  /// **'Awabin'**
+  String get awabin;
+
+  /// No description provided for @iftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar'**
+  String get iftar;
+
+  /// No description provided for @sahri.
+  ///
+  /// In en, this message translates to:
+  /// **'Sahri End'**
+  String get sahri;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get tools;
+
+  /// No description provided for @quran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get quran;
+
+  /// No description provided for @duas.
+  ///
+  /// In en, this message translates to:
+  /// **'duas'**
+  String get duas;
+
+  /// No description provided for @menu.
+  ///
+  /// In en, this message translates to:
+  /// **'menu'**
+  String get menu;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get logout;
+
+  /// No description provided for @prayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Times'**
+  String get prayerTimes;
+
+  /// No description provided for @salatPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Salat Prayers'**
+  String get salatPrayers;
+
+  /// No description provided for @prohibitedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prohibited Times'**
+  String get prohibitedTimes;
+
+  /// No description provided for @sawmTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sawm Times'**
+  String get sawmTimes;
+
+  /// No description provided for @nafalPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Nafal Prayers'**
+  String get nafalPrayers;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get now;
+
+  /// No description provided for @prohibited.
+  ///
+  /// In en, this message translates to:
+  /// **'Prohibited'**
+  String get prohibited;
+
+  /// No description provided for @locating.
+  ///
+  /// In en, this message translates to:
+  /// **'Locating...'**
+  String get locating;
+
+  /// No description provided for @permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied'**
+  String get permissionDenied;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loading;
+
+  /// No description provided for @yourToolkit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Islamic Toolkit'**
+  String get yourToolkit;
+
+  /// No description provided for @knowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge'**
+  String get knowledge;
+
+  /// No description provided for @learnExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn & Explore'**
+  String get learnExplore;
+
+  /// No description provided for @amal.
+  ///
+  /// In en, this message translates to:
+  /// **'Amal'**
+  String get amal;
+
+  /// No description provided for @worshipReflect.
+  ///
+  /// In en, this message translates to:
+  /// **'Worship & Reflect'**
+  String get worshipReflect;
+
+  /// No description provided for @utilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities & More'**
+  String get utilities;
+
+  /// No description provided for @tasbih.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih'**
+  String get tasbih;
+
+  /// No description provided for @inspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration'**
+  String get inspiration;
+
+  /// No description provided for @qibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get qibla;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// No description provided for @notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get notification;
+
+  /// No description provided for @masail.
+  ///
+  /// In en, this message translates to:
+  /// **'Masail'**
+  String get masail;
+
+  /// No description provided for @locationUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Location updated successfully'**
+  String get locationUpdatedSuccessfully;
+
+  /// No description provided for @locationSavedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Location saved successfully'**
+  String get locationSavedSuccessfully;
+
+  /// No description provided for @setUpLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up Location'**
+  String get setUpLocation;
+
+  /// No description provided for @findCityForPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your city for prayer times'**
+  String get findCityForPrayerTimes;
+
+  /// No description provided for @searchYourCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your city...'**
+  String get searchYourCity;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get currentLocation;
+
+  /// No description provided for @useCurrentLocationGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Current Location (GPS)'**
+  String get useCurrentLocationGps;
+
+  /// No description provided for @detectingYourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting your location...'**
+  String get detectingYourLocation;
+
+  /// No description provided for @locationPermissionDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Permission Denied'**
+  String get locationPermissionDeniedTitle;
+
+  /// No description provided for @enableGpsPermissionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable GPS permission in your device settings.'**
+  String get enableGpsPermissionDesc;
+
+  /// No description provided for @result.
+  ///
+  /// In en, this message translates to:
+  /// **'result'**
+  String get result;
+
+  /// No description provided for @found.
+  ///
+  /// In en, this message translates to:
+  /// **'found'**
+  String get found;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @tafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get tafsir;
+
+  /// No description provided for @tilawat.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilawat'**
+  String get tilawat;
+
+  /// No description provided for @alarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm'**
+  String get alarm;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get favorite;
+
+  /// No description provided for @bookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get bookmark;
+
+  /// No description provided for @searchDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Search duas...'**
+  String get searchDuas;
+
+  /// No description provided for @noBookmarkYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Bookmark yet'**
+  String get noBookmarkYet;
+
+  /// No description provided for @noBookmarkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark icon on any dua to save it here'**
+  String get noBookmarkDesc;
+
+  /// No description provided for @noResultsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get noResultsFound;
+
+  /// No description provided for @tryDifferentSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term'**
+  String get tryDifferentSearch;
+
+  /// No description provided for @noFavoritesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get noFavoritesYet;
+
+  /// No description provided for @noFavoritesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on any dua to save it here'**
+  String get noFavoritesDesc;
+
+  /// No description provided for @loadingDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading duas...'**
+  String get loadingDuas;
+
+  /// No description provided for @noDuasFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No duas found'**
+  String get noDuasFound;
+
+  /// No description provided for @noDuasInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No duas in this category'**
+  String get noDuasInCategory;
+
+  /// No description provided for @noCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories found'**
+  String get noCategoriesFound;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @addedToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Favorites'**
+  String get addedToFavorites;
+
+  /// No description provided for @removedFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Favorites'**
+  String get removedFromFavorites;
+
+  /// No description provided for @addedToBookmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Bookmarked'**
+  String get addedToBookmarked;
+
+  /// No description provided for @removedFromBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Bookmark'**
+  String get removedFromBookmark;
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get reference;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get copiedToClipboard;
+
+  /// No description provided for @sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing…'**
+  String get sharing;
+
+  /// No description provided for @unfavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfavorite'**
+  String get unfavorite;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Bookmark'**
+  String get removeBookmark;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @copyDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Dua'**
+  String get copyDua;
+
+  /// No description provided for @shareDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Dua'**
+  String get shareDua;
+
+  /// No description provided for @transliteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Transliteration'**
+  String get transliteration;
+
+  /// No description provided for @translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get translation;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @referenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'REFERENCE'**
+  String get referenceLabel;
+
+  /// No description provided for @playingRecitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing recitation…'**
+  String get playingRecitation;
+
+  /// No description provided for @listenToRecitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to recitation'**
+  String get listenToRecitation;
+
+  /// No description provided for @duasAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'duas & Adhkar'**
+  String get duasAdhkar;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @searchDuasHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search duas...'**
+  String get searchDuasHint;
+
+  /// No description provided for @menuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'menu'**
+  String get menuTitle;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @info.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get info;
+
+  /// No description provided for @session.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get session;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View & edit your profile'**
+  String get profileSubtitle;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App preferences & configuration'**
+  String get settingsSubtitle;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUs;
+
+  /// No description provided for @contactSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help from our team'**
+  String get contactSubtitle;
+
+  /// No description provided for @shareApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share App'**
+  String get shareApp;
+
+  /// No description provided for @shareSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread the good'**
+  String get shareSubtitle;
+
+  /// No description provided for @rateUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Us'**
+  String get rateUs;
+
+  /// No description provided for @rateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review means a lot'**
+  String get rateSubtitle;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About App'**
+  String get aboutApp;
+
+  /// No description provided for @aboutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See what\'s new'**
+  String get aboutSubtitle;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @signOutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End your current session'**
+  String get signOutSubtitle;
+
+  /// No description provided for @assalamuAlaikum.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu Alaikum,'**
+  String get assalamuAlaikum;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome!'**
+  String get welcome;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync progress'**
+  String get signInSubtitle;
+
+  /// No description provided for @activeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeBadge;
+
+  /// No description provided for @quoteHardship.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Indeed, with hardship comes ease.\"'**
+  String get quoteHardship;
+
+  /// No description provided for @quoteHardshipRef.
+  ///
+  /// In en, this message translates to:
+  /// **'— Quran 94:5'**
+  String get quoteHardshipRef;
+
+  /// No description provided for @muslimUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim User'**
+  String get muslimUser;
+
+  /// No description provided for @locationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'LOCATION'**
+  String get locationSection;
+
+  /// No description provided for @hijriSection.
+  ///
+  /// In en, this message translates to:
+  /// **'HIJRI CALENDAR'**
+  String get hijriSection;
+
+  /// No description provided for @languageSection.
+  ///
+  /// In en, this message translates to:
+  /// **'LANGUAGE'**
+  String get languageSection;
+
+  /// No description provided for @appearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'APPEARANCE'**
+  String get appearanceSection;
+
+  /// No description provided for @notificationsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'NOTIFICATIONS'**
+  String get notificationsSection;
+
+  /// No description provided for @displaySection.
+  ///
+  /// In en, this message translates to:
+  /// **'DISPLAY'**
+  String get displaySection;
+
+  /// No description provided for @sessionSection.
+  ///
+  /// In en, this message translates to:
+  /// **'SESSION'**
+  String get sessionSection;
+
+  /// No description provided for @locationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Location'**
+  String get locationTitle;
+
+  /// No description provided for @locationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your city for accurate times'**
+  String get locationSubtitle;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic App'**
+  String get appName;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version 2.5.0'**
+  String get version;
+
+  /// No description provided for @quotePatience.
+  ///
+  /// In en, this message translates to:
+  /// **'\"And seek help through patience and prayer.\"'**
+  String get quotePatience;
+
+  /// No description provided for @quotePatienceRef.
+  ///
+  /// In en, this message translates to:
+  /// **'— Quran 2:45'**
+  String get quotePatienceRef;
+
+  /// No description provided for @monday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get monday;
+
+  /// No description provided for @tuesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get tuesday;
+
+  /// No description provided for @wednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get wednesday;
+
+  /// No description provided for @thursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get thursday;
+
+  /// No description provided for @friday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get friday;
+
+  /// No description provided for @saturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get saturday;
+
+  /// No description provided for @sunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get sunday;
+
+  /// No description provided for @january.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get january;
+
+  /// No description provided for @february.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get february;
+
+  /// No description provided for @march.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get march;
+
+  /// No description provided for @april.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get april;
+
+  /// No description provided for @mayMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get mayMonth;
+
+  /// No description provided for @june.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get june;
+
+  /// No description provided for @july.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get july;
+
+  /// No description provided for @august.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get august;
+
+  /// No description provided for @september.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get september;
+
+  /// No description provided for @october.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get october;
+
+  /// No description provided for @november.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get november;
+
+  /// No description provided for @december.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get december;
+
+  /// No description provided for @hijriAh.
+  ///
+  /// In en, this message translates to:
+  /// **'AH'**
+  String get hijriAh;
+
+  /// No description provided for @hijriMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram'**
+  String get hijriMonth1;
+
+  /// No description provided for @hijriMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Safar'**
+  String get hijriMonth2;
+
+  /// No description provided for @hijriMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi\' al-Awwal'**
+  String get hijriMonth3;
+
+  /// No description provided for @hijriMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi\' al-Thani'**
+  String get hijriMonth4;
+
+  /// No description provided for @hijriMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Awwal'**
+  String get hijriMonth5;
+
+  /// No description provided for @hijriMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Thani'**
+  String get hijriMonth6;
+
+  /// No description provided for @hijriMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab'**
+  String get hijriMonth7;
+
+  /// No description provided for @hijriMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'Sha\'ban'**
+  String get hijriMonth8;
+
+  /// No description provided for @hijriMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get hijriMonth9;
+
+  /// No description provided for @hijriMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'Shawwal'**
+  String get hijriMonth10;
+
+  /// No description provided for @hijriMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Qi\'dah'**
+  String get hijriMonth11;
+
+  /// No description provided for @hijriMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Hijjah'**
+  String get hijriMonth12;
 }
 
-extension AppLocalizationsExtension on BuildContext {
-  AppLocalizations l10n(String languageCode) => AppLocalizations(languageCode);
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'fr',
+    'id',
+    'ms',
+    'ru',
+    'tr',
+    'ur',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'ur':
+      return AppLocalizationsUr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
