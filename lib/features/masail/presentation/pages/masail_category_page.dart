@@ -86,7 +86,6 @@ class _MasailCategoryPageState extends State<MasailCategoryPage> {
     final isRtl = LanguageUtils.isRtl(cubit.currentLanguageCode);
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
-    final langCode = context.read<SettingsCubit>().state.languageCode;
     final l10n = context.l10n;
 
     if (_isLoading) {

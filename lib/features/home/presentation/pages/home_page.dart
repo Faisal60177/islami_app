@@ -171,25 +171,8 @@ class _PrayerTimesPageState extends State<HomePage> {
     return '$day $monthName $year $ah';
   }
 
-  String _localizeDigits(String input, AppLocalizations l10n) {
-    const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-    final local = [
-      l10n.zero,
-      l10n.one,
-      l10n.two,
-      l10n.three,
-      l10n.four,
-      l10n.five,
-      l10n.six,
-      l10n.seven,
-      l10n.eight,
-      l10n.nine,
-    ];
-    return input.split('').map((c) {
-      final i = digits.indexOf(c);
-      return i >= 0 ? local[i] : c;
-    }).join();
-  }
+  String _localizeDigits(String input, AppLocalizations l10n) =>
+      localizeDigits(input, Localizations.localeOf(context).languageCode);
 
   String _hijriMonthName(int month, AppLocalizations l10n) =>
       l10n.byKey('hijri_month_$month');

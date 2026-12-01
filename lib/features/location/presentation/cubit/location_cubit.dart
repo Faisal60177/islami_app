@@ -45,17 +45,30 @@ class LocationCubit extends Cubit<LocationState> {
   Future<void> getGPSLocation() async {
     emit(LocationLoading());
 
-    bool allowed = await permissionService.requestLocationPermission();
-    if (!allowed) {
-      emit(LocationPermissionDenied());
-      return;
-    }
-
     try {
+      final access = await permissionService.ensureAccess();
+      if (access != LocationAccess.granted) {
+        emit(LocationPermissionDenied(access));
+        return;
+      }
+
       final location = await repository.getCurrentLocation();
       emit(LocationLoaded(location));
     } catch (e) {
       emit(LocationError(e.toString()));
+    }
+  }
+
+  Future<void> openSettingsFor(LocationAccess access) async {
+    switch (access) {
+      case LocationAccess.serviceDisabled:
+        await permissionService.openLocationSettings();
+      case LocationAccess.deniedForever:
+        await permissionService.openAppSettings();
+      case LocationAccess.denied:
+        await getGPSLocation(); // asks again
+      case LocationAccess.granted:
+        break;
     }
   }
 

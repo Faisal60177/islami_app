@@ -43,9 +43,8 @@ class _MasailPageState extends State<MasailPage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final theme = getThemeById(context.watch<SettingsCubit>().state.themeMode);
-    final langCode = context.watch<SettingsCubit>().state.languageCode;
     final l10n = context.l10n;
-    final isRtl = l10n.isRtl;
+    final isRtl = context.isRtl;
 
     final size = MediaQuery.of(context).size;
     final sw = size.width;

@@ -1,4 +1,6 @@
 import 'package:muslim_app/features/location/data/models/location_model.dart';
+import 'package:muslim_app/core/services/permission_service.dart';
+
 
 abstract class LocationState {}
 
@@ -16,7 +18,11 @@ class LocationSearchResults extends LocationState {
   LocationSearchResults(this.results);
 }
 
-class LocationPermissionDenied extends LocationState {}
+
+class LocationPermissionDenied extends LocationState {
+  final LocationAccess access;
+  LocationPermissionDenied(this.access);
+}
 
 class LocationError extends LocationState {
   final String message;

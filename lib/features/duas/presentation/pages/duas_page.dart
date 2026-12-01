@@ -58,9 +58,8 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsCubit>().state;
-    final langCode = settings.languageCode;
     final l10n = context.l10n;
-    final isRtl = l10n.isRtl;
+    final isRtl = context.isRtl;
     final theme = getThemeById(settings.themeMode);
 
     final mq = MediaQuery.of(context);

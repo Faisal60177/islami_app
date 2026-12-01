@@ -241,7 +241,6 @@ class _CategoryCardState extends State<_CategoryCard>
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
 
-    final langCode = context.read<SettingsCubit>().state.languageCode;
     final l10n = context.l10n;
 
     return GestureDetector(

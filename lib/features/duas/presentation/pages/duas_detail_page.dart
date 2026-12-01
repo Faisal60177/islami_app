@@ -101,9 +101,7 @@ class _DuasDetailPageState extends State<DuasDetailPage>
     HapticFeedback.lightImpact();
     setState(() => _dua.isFavorite = !_dua.isFavorite);
     _favCtrl.forward(from: 0);
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
     _toast(
       _dua.isFavorite ? l10n.addedToFavorites : l10n.removedFromFavorites,
       _dua.isFavorite ? const Color(0xFFE57373) : theme.textLow,
@@ -116,9 +114,7 @@ class _DuasDetailPageState extends State<DuasDetailPage>
     HapticFeedback.lightImpact();
     setState(() => _dua.isBookmarked = !_dua.isBookmarked);
     _bkmCtrl.forward(from: 0);
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
     _toast(
       _dua.isBookmarked ? l10n.addedToBookmarked : l10n.removedFromBookmark,
       _dua.isBookmarked ? const Color(0xFF64B5F6) : theme.textLow,
@@ -146,18 +142,14 @@ class _DuasDetailPageState extends State<DuasDetailPage>
     if (_dua.reference.isNotEmpty) {
       copyText.write('Reference: ${_dua.reference}');
     }
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
     Clipboard.setData(ClipboardData(text: copyText.toString()));
     _toast(l10n.copiedToClipboard, theme.accent, theme);
   }
 
   void _shareDua(AppThemeOption theme) {
     HapticFeedback.selectionClick();
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
     _toast(l10n.sharing, theme.accent, theme);
   }
 

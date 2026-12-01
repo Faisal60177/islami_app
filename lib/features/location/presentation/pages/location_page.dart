@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muslim_app/features/location/presentation/cubit/location_cubit.dart';
 import 'package:muslim_app/features/location/presentation/cubit/location_state.dart';
 import 'package:muslim_app/features/location/data/models/location_model.dart';
-
+import 'package:muslim_app/core/services/permission_service.dart';
 import 'package:muslim_app/features/alarm/presentation/cubit/alarm_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
@@ -24,6 +24,8 @@ class _LocationPageState extends State<LocationPage>
   late AnimationController _slideController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
+  late final AppLifecycleListener _lifecycleListener;
+
 
   @override
   void initState() {
@@ -50,6 +52,17 @@ class _LocationPageState extends State<LocationPage>
 
     _fadeController.forward();
     _slideController.forward();
+
+    _lifecycleListener = AppLifecycleListener(
+      onShow: () {
+        final cubit = context.read<LocationCubit>();
+        final state = cubit.state;
+        if (state is LocationPermissionDenied &&
+            state.access != LocationAccess.denied) {
+          cubit.getGPSLocation();
+        }
+      },
+    );
   }
 
   @override
@@ -57,6 +70,7 @@ class _LocationPageState extends State<LocationPage>
     searchController.dispose();
     _fadeController.dispose();
     _slideController.dispose();
+    _lifecycleListener.dispose();
     super.dispose();
   }
 
@@ -74,7 +88,6 @@ class _LocationPageState extends State<LocationPage>
           backgroundColor: theme.background,
           body: Stack(
             children: [
-              // ── Background decorative circles ──
               Positioned(
                 top: -sh * 0.12,
                 right: -sw * 0.2,
@@ -124,7 +137,6 @@ class _LocationPageState extends State<LocationPage>
                 ),
               ),
 
-              // ── Main Content ──
               SafeArea(
                 child: BlocBuilder<LocationCubit, LocationState>(
                   builder: (context, state) {

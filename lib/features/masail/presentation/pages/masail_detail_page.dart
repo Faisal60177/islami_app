@@ -74,9 +74,7 @@ class _MasailDetailPageState extends State<MasailDetailPage>
     setState(() => _masail.isBookmarked = !_masail.isBookmarked);
     _bkmCtrl.forward(from: 0);
     final theme = getThemeById(context.read<SettingsCubit>().state.themeMode);
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
     _toast(
       _masail.isBookmarked ? l10n.addedToBookmarked : l10n.removedFromBookmark,
       _masail.isBookmarked ? theme.accent : theme.textLow,
@@ -103,9 +101,7 @@ class _MasailDetailPageState extends State<MasailDetailPage>
     }
     Clipboard.setData(ClipboardData(text: buf.toString()));
     final theme = getThemeById(context.read<SettingsCubit>().state.themeMode);
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
     _toast(l10n.copiedToClipboard, theme.accent);
   }
 
@@ -152,9 +148,7 @@ class _MasailDetailPageState extends State<MasailDetailPage>
   Widget build(BuildContext context) {
     final theme = getThemeById(context.watch<SettingsCubit>().state.themeMode);
     final sw = MediaQuery.of(context).size.width;
-    final l10n = AppLocalizations(
-      context.read<SettingsCubit>().state.languageCode,
-    );
+    final l10n = context.l10n;
 
     return Directionality(
       textDirection: _isRtl ? TextDirection.rtl : TextDirection.ltr,
