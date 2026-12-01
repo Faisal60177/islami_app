@@ -1784,6 +1784,7 @@ const Map<String, Map<String, String>> _translations = {
 
 class AppLocalizations {
   final String languageCode;
+
   const AppLocalizations(this.languageCode);
 
   String translate(String key) {

@@ -53,7 +53,6 @@ class _QuranReaderPageState extends State<QuranReaderPage>
     _currentPage = widget.initialPage.clamp(1, _totalImages);
     _nextPage = _currentPage;
 
-    // Slower, physical feel — easeOutCubic starts responsive then settles
     _curlCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: _defaultTurnMs),
@@ -118,7 +117,6 @@ class _QuranReaderPageState extends State<QuranReaderPage>
     }
   }
 
-  // RTL Mushaf: next page = lower image number, prev = higher image number
   Future<void> _turnToPage(int targetPage, {bool forward = true}) async {
     if (_isAnimating) return;
     final clamped = targetPage.clamp(1, _totalImages);
@@ -145,7 +143,6 @@ class _QuranReaderPageState extends State<QuranReaderPage>
     }
   }
 
-  // RTL: swipe LEFT = next page, swipe RIGHT = prev page
   void _goNext() => _turnToPage(_currentPage - 1, forward: true);
   void _goPrev() => _turnToPage(_currentPage + 1, forward: false);
 
@@ -165,7 +162,6 @@ class _QuranReaderPageState extends State<QuranReaderPage>
     setState(() => _dragX += d.delta.dx);
   }
 
-  // Velocity-aware: fast swipe = faster page turn (400–700ms range)
   void _onHorizontalDragEnd(DragEndDetails d) {
     if (!_isDragging) return;
     _isDragging = false;

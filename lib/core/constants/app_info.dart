@@ -1,29 +1,17 @@
 import 'package:package_info_plus/package_info_plus.dart';
 
-class AppInfo {
-  static late final PackageInfo _info;
-  static bool _initialized = false;
+abstract final class AppInfo {
+  static PackageInfo? _cache;
 
   static Future<void> init() async {
-    if (_initialized) return;
-    _info = await PackageInfo.fromPlatform();
-    _initialized = true;
+    _cache ??= await PackageInfo.fromPlatform();
   }
 
-  static String get version {
-    assert(_initialized, 'AppInfo.init() must be called before use');
-    return _info.version;
-  }
+  static PackageInfo get _info =>
+      _cache ?? (throw StateError('AppInfo.init() must be called before use'));
 
-  static String get buildNumber {
-    assert(_initialized, 'AppInfo.init() must be called before use');
-    return _info.buildNumber;
-  }
-
-  static String get appName {
-    assert(_initialized, 'AppInfo.init() must be called before use');
-    return _info.appName;
-  }
-
+  static String get version => _info.version;
+  static String get buildNumber => _info.buildNumber;
+  static String get appName => _info.appName;
   static String get versionWithBuild => 'Version $version (Build $buildNumber)';
 }

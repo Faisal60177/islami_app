@@ -15,13 +15,10 @@ class LocationCubit extends Cubit<LocationState> {
   LocationCubit(this.repository, this.storage, this.permissionService)
       : super(LocationInitial());
 
-  /// Load last saved location from SharedPreferences
-  /// If nothing saved, save the default location once
   Future<void> loadSavedLocation() async {
     final saved = await storage.getSavedLocation();
 
     if (saved != null) {
-      // Last saved location found → emit it
       print("Last Saved Location Loaded:");
       print("Latitude: ${saved.latitude}");
       print("Longitude: ${saved.longitude}");
@@ -31,7 +28,6 @@ class LocationCubit extends Cubit<LocationState> {
 
       emit(LocationLoaded(saved));
     } else {
-      // First app run → save default location
       final defaultLocation = DefaultLocation.location;
       await storage.saveLocation(defaultLocation);
 
@@ -46,7 +42,6 @@ class LocationCubit extends Cubit<LocationState> {
     }
   }
 
-  /// Get GPS location → replace last saved location
   Future<void> getGPSLocation() async {
     emit(LocationLoading());
 
@@ -64,13 +59,11 @@ class LocationCubit extends Cubit<LocationState> {
     }
   }
 
-  /// Search location
   Future<void> selectLocation(LocationModel location) async {
 
     emit(LocationLoaded(location));
   }
 
-  /// Autocomplete search
   Future<void> searchLocation(String query) async {
     emit(LocationLoading());
 
@@ -82,7 +75,6 @@ class LocationCubit extends Cubit<LocationState> {
     }
   }
 
-  /// Explicitly save the currently displayed location
   Future<void> saveCurrentLocation() async {
     if (state is LocationLoaded) {
       final location = (state as LocationLoaded).location;

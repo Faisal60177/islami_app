@@ -1,18 +1,27 @@
 import 'package:geolocator/geolocator.dart';
 
-class PermissionService {
-  Future<bool> requestLocationPermission() async {
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) return false;
+enum LocationAccess { granted, serviceDisabled, denied, deniedForever }
 
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) return false;
+class PermissionService {
+
+  Future<LocationAccess> ensureAccess() async {
+    if(!await Geolocator.isLocationServiceEnabled()) {
+      return LocationAccess.serviceDisabled;
     }
 
-    if (permission == LocationPermission.deniedForever) return false;
+    var permission = await Geolocator.checkPermission();
+    if(permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
 
-    return true;
+    return switch (permission) {
+      LocationPermission.denied ||
+    LocationPermission.unableToDetermine => LocationAccess.denied,
+    LocationPermission.deniedForever => LocationAccess.deniedForever,
+    _ => LocationAccess.granted,
+    };
   }
+
+  Future<bool> openAppSettings() => Geolocator.openAppSettings();
+  Future<bool> openLocationSettings() => Geolocator.openLocationSettings();
 }

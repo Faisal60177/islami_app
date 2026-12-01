@@ -87,7 +87,8 @@ dependencies:
   just_audio_background: ^0.0.1-beta.17
   audio_service: ^0.18.15
   path: ^1.9.1
-
+  flutter_localizations:
+    intl: any
 
 
 

@@ -25,7 +25,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
   final TextEditingController _searchController = TextEditingController();
   String searchQuery = '';
 
-  // Active index = 3 (duas is 4th in the nav)
   static const int _activeNavIndex = 3;
 
   static const List<Widget> _navPages = [
@@ -83,7 +82,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         backgroundColor: theme.background,
-        // ── Bottom navigation — same as PrayerTimesPage ──────────────────
         bottomNavigationBar: _buildNav(
           context: context,
           sw: sw,
@@ -93,7 +91,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
         ),
         body: Column(
           children: [
-            // ── Pinned header — never scrolls ────────────────────────────
             _DuasHeader(
               rsw: rsw,
               rsh: rsh,
@@ -105,7 +102,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
               searchQuery: searchQuery,
             ),
 
-            // ── Pinned tab bar ───────────────────────────────────────────
             _DuasTabBar(
               controller: _tabController,
               tabs: tabs,
@@ -114,7 +110,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
               theme: theme,
             ),
 
-            // ── Tab content — swipe restored ─────────────────────────────
             Expanded(
               child: TabBarView(
                 controller: _tabController,
@@ -133,7 +128,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
     );
   }
 
-  // ── Bottom nav (matches PrayerTimesPage exactly, active = duas) ───────────
   Widget _buildNav({
     required BuildContext context,
     required double sw,
@@ -236,7 +230,6 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
   }
 }
 
-// ── Pinned header ─────────────────────────────────────────────────────────────
 class _DuasHeader extends StatelessWidget {
   final double rsw, rsh, statusBarH;
   final bool isRtl;
@@ -260,7 +253,6 @@ class _DuasHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final searchBarH = rsh * 0.060;
 
-    // header gradient built from the current theme's surface/accent
     final headerStart = Color.lerp(theme.surface, theme.accent, 0.28)!;
     final headerEnd = Color.lerp(theme.surface, theme.accent, 0.55)!;
 
@@ -275,7 +267,6 @@ class _DuasHeader extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          // ── Decorative circles ────────────────────────────────────────
           Positioned(
             top: -rsw * 0.10,
             right: isRtl ? null : -rsw * 0.08,
@@ -309,7 +300,6 @@ class _DuasHeader extends StatelessWidget {
             ),
           ),
 
-          // ── Accent top line ───────────────────────────────────────────
           Positioned(
             top: 0,
             left: 0,
@@ -328,7 +318,6 @@ class _DuasHeader extends StatelessWidget {
             ),
           ),
 
-          // ── Title + search ────────────────────────────────────────────
           Padding(
             padding: EdgeInsets.only(
               top: statusBarH + rsw * 0.030,
@@ -342,7 +331,6 @@ class _DuasHeader extends StatelessWidget {
                   : CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Title row — no back button, nav handles navigation
                 Row(
                   textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
                   children: [
@@ -396,7 +384,6 @@ class _DuasHeader extends StatelessWidget {
 
                 SizedBox(height: rsw * 0.030),
 
-                // Search bar
                 Container(
                   height: searchBarH,
                   decoration: BoxDecoration(
@@ -472,7 +459,6 @@ class _DuasHeader extends StatelessWidget {
   }
 }
 
-// ── Pinned tab bar ────────────────────────────────────────────────────────────
 class _DuasTabBar extends StatelessWidget {
   final TabController controller;
   final List<Map<String, dynamic>> tabs;

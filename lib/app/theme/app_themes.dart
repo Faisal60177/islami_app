@@ -40,9 +40,9 @@ const List<AppThemeOption> appThemes = [
     surface: Color(0xFF0D2E1C),
     accent: Color(0xFF4CAF82),
     textHigh: Color(0xFFE8F5EC),
-    textLow: Color(0xFF7BAF92),
+    textLow: Color(0xFFAACBB9),
     cardColor: Color(0xFF0A3D25),
-    danger: Color(0xFFE0715A),
+    danger: Color(0xFFE4826E),
     isDark: true,
   ),
 
@@ -50,14 +50,14 @@ const List<AppThemeOption> appThemes = [
     id: 'midnight',
     name: 'Midnight Blue',
     emoji: '🌙',
-    primary: Color(0xFF5B8DEF),
+    primary: Color(0xFF6594F0),
     background: Color(0xFF020B1A),
     surface: Color(0xFF0D1B2E),
-    accent: Color(0xFF5B8DEF),
+    accent: Color(0xFF6594F0),
     textHigh: Color(0xFFE8EFF8),
-    textLow: Color(0xFF7BA0C0),
+    textLow: Color(0xFF8EAEC9),
     cardColor: Color(0xFF0A213A),
-    danger: Color(0xFFEF5350),
+    danger: Color(0xFFF16B68),
     isDark: true,
   ),
 
@@ -70,9 +70,9 @@ const List<AppThemeOption> appThemes = [
     surface: Color(0xFF2A1E00),
     accent: Color(0xFFD4AF37),
     textHigh: Color(0xFFF5EDD4),
-    textLow: Color(0xFFB8A060),
+    textLow: Color(0xFFBEA86D),
     cardColor: Color(0xFF221900),
-    danger: Color(0xFFD9663B),
+    danger: Color(0xFFDE7A55),
     isDark: true,
   ),
 
@@ -85,9 +85,9 @@ const List<AppThemeOption> appThemes = [
     surface: Color(0xFF2E1020),
     accent: Color(0xFFE07A8F),
     textHigh: Color(0xFFF5E0E7),
-    textLow: Color(0xFFB07080),
+    textLow: Color(0xFFC799A4),
     cardColor: Color(0xFF240D18),
-    danger: Color(0xFFE04B5C),
+    danger: Color(0xFFE7717F),
     isDark: true,
   ),
 
@@ -95,14 +95,14 @@ const List<AppThemeOption> appThemes = [
     id: 'light',
     name: 'Light Ivory',
     emoji: '☀️',
-    primary: Color(0xFF2E7D5A),
+    primary: Color(0xFF256448),
     background: Color(0xFFF5F5F0),
     surface: Color(0xFFFFFFFF),
-    accent: Color(0xFF4CAF82),
+    accent: Color(0xFF2B6349),
     textHigh: Color(0xFF1A2D22),
-    textLow: Color(0xFF5A7A66),
+    textLow: Color(0xFF405749),
     cardColor: Color(0xFFEEF5F0),
-    danger: Color(0xFFC0392B),
+    danger: Color(0xFFA23024),
     isDark: false,
   ),
 
@@ -115,9 +115,9 @@ const List<AppThemeOption> appThemes = [
     surface: Color(0xFF082030),
     accent: Color(0xFF26C6DA),
     textHigh: Color(0xFFDDF5F8),
-    textLow: Color(0xFF60A0B0),
+    textLow: Color(0xFF83B5C1),
     cardColor: Color(0xFF0A2535),
-    danger: Color(0xFFE0645A),
+    danger: Color(0xFFE3756C),
     isDark: true,
   ),
 ];
@@ -126,28 +126,44 @@ AppThemeOption getThemeById(String id) {
   return appThemes.firstWhere((t) => t.id == id, orElse: () => appThemes.first);
 }
 
+Color _onColor(Color color) =>
+    color.computeLuminance() > 0.179 ? Colors.black : Colors.white;
+
 ThemeData buildThemeData(AppThemeOption theme) {
+  final brightness = theme.isDark ? Brightness.dark : Brightness.light;
+
+  final colorScheme = ColorScheme(
+    brightness: brightness,
+    primary: theme.primary,
+    onPrimary: _onColor(theme.primary),
+    secondary: theme.accent,
+    onSecondary: _onColor(theme.accent),
+    error: theme.danger,
+    onError: _onColor(theme.danger),
+    surface: theme.surface,
+    onSurface: theme.textHigh,
+    onSurfaceVariant: theme.textLow,
+    surfaceContainerLowest: theme.surface,
+    surfaceContainerLow: theme.cardColor,
+    surfaceContainer: theme.cardColor,
+    surfaceContainerHigh: theme.cardColor,
+    surfaceContainerHighest: theme.cardColor,
+    outline: theme.textLow,
+    outlineVariant: theme.textLow.withValues(alpha: 0.4),
+  );
+
   return ThemeData(
-    brightness: theme.isDark ? Brightness.dark : Brightness.light,
+    brightness: brightness,
+    colorScheme: colorScheme,
     scaffoldBackgroundColor: theme.background,
     primaryColor: theme.primary,
-    colorScheme: ColorScheme(
-      brightness: theme.isDark ? Brightness.dark : Brightness.light,
-      primary: theme.primary,
-      onPrimary: Colors.white,
-      secondary: theme.accent,
-      onSecondary: Colors.white,
-      error: theme.danger,
-      onError: Colors.white,
-      surface: theme.surface,
-      onSurface: theme.textHigh,
-    ),
     appBarTheme: AppBarTheme(
       backgroundColor: theme.surface,
       foregroundColor: theme.textHigh,
       elevation: 0,
     ),
     cardColor: theme.cardColor,
+    cardTheme: CardThemeData(color: theme.cardColor),
     dividerColor: theme.textLow.withValues(alpha: 0.2),
     textTheme: TextTheme(
       bodyLarge: TextStyle(color: theme.textHigh),
@@ -156,14 +172,19 @@ ThemeData buildThemeData(AppThemeOption theme) {
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? theme.accent
+            (states) => states.contains(WidgetState.selected)
+            ? colorScheme.onSecondary
             : theme.textLow,
       ),
       trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? theme.accent.withValues(alpha: 0.4)
-            : theme.textLow.withValues(alpha: 0.2),
+            (states) => states.contains(WidgetState.selected)
+            ? theme.accent
+            : theme.cardColor,
+      ),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+            ? theme.accent
+            : theme.textLow,
       ),
     ),
   );
