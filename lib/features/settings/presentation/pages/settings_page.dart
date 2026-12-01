@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/location/presentation/pages/location_page.dart';
 import 'package:muslim_app/features/settings/presentation/widgets/hijri_settings_section.dart';
@@ -56,7 +56,7 @@ class _SettingsPageState extends State<SettingsPage>
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, state) {
         final theme = getThemeById(state.themeMode);
-        final l10n = AppLocalizations(state.languageCode);
+        final l10n = context.l10n;
 
         return Scaffold(
           backgroundColor: theme.background,

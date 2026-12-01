@@ -530,4 +530,63 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'Dhu l-Hijja';
+
+  @override
+  String get setAlarm => 'Alarm einstellen';
+
+  @override
+  String get farzPrayers => 'Pflichtgebete';
+
+  @override
+  String get exactTime => 'Genaue Zeit';
+
+  @override
+  String get prayerAlarm => 'Gebetsalarm';
+
+  @override
+  String get alarmOn => 'Alarm an';
+
+  @override
+  String get alarmOff => 'Alarm aus';
+
+  @override
+  String get prayerNotification => 'Gebetsbenachrichtigung';
+
+  @override
+  String get waqtStartNotice => 'Hinweis zum Zeitbeginn';
+
+  @override
+  String get timeAdjustment => 'Zeitanpassung';
+
+  @override
+  String get repeat => 'Wiederholen';
+
+  @override
+  String get everyday => 'Täglich';
+
+  @override
+  String get customDays => 'Benutzerdefinierte Tage';
+
+  @override
+  String get alarmSound => 'Alarmton';
+
+  @override
+  String get silentVibrate => 'Stumm/Vibration';
+
+  @override
+  String get longBeep => 'Langer Piepton';
+
+  @override
+  String get adhanMakka => 'Adhan Mekka';
+
+  @override
+  String get vibration => 'Vibration';
+
+  @override
+  String get vibrateWithAlarm => 'Mit Alarm vibrieren';
+
+  @override
+  String minutesShort(String value) {
+    return '$value Min.';
+  }
 }

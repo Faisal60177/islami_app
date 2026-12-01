@@ -526,4 +526,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'ذُو الحِجَّة';
+
+  @override
+  String get setAlarm => 'ضبط المنبه';
+
+  @override
+  String get farzPrayers => 'الصلوات الفريضة';
+
+  @override
+  String get exactTime => 'الوقت بالضبط';
+
+  @override
+  String get prayerAlarm => 'منبه الصلاة';
+
+  @override
+  String get alarmOn => 'المنبه مفعّل';
+
+  @override
+  String get alarmOff => 'المنبه متوقف';
+
+  @override
+  String get prayerNotification => 'إشعار الصلاة';
+
+  @override
+  String get waqtStartNotice => 'تنبيه بدء الوقت';
+
+  @override
+  String get timeAdjustment => 'تعديل الوقت';
+
+  @override
+  String get repeat => 'التكرار';
+
+  @override
+  String get everyday => 'كل يوم';
+
+  @override
+  String get customDays => 'أيام مخصصة';
+
+  @override
+  String get alarmSound => 'صوت المنبه';
+
+  @override
+  String get silentVibrate => 'صامت/اهتزاز';
+
+  @override
+  String get longBeep => 'صفير طويل';
+
+  @override
+  String get adhanMakka => 'أذان مكة';
+
+  @override
+  String get vibration => 'الاهتزاز';
+
+  @override
+  String get vibrateWithAlarm => 'اهتزاز مع المنبه';
+
+  @override
+  String minutesShort(String value) {
+    return '$value د';
+  }
 }

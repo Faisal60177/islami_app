@@ -11,7 +11,7 @@ import 'package:muslim_app/features/qibla/presentation/pages/qibla_page.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/alarm/presentation/pages/alarm_list_page.dart';
 import 'package:muslim_app/features/masail/presentation/pages/masail_page.dart';
@@ -71,7 +71,7 @@ class _ToolsPageState extends State<ToolsPage>
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, settings) {
         final theme = getThemeById(settings.themeMode);
-        final l10n = AppLocalizations(settings.languageCode);
+        final l10n = context.l10n;
 
         final bgDeep = Color.lerp(
           theme.background,
@@ -166,7 +166,6 @@ class _ToolsPageState extends State<ToolsPage>
           appBar: _buildAppBar(l10n, theme),
           body: Stack(
             children: [
-              // ── Decorative top radial glow ──
               Positioned(
                 top: -80,
                 left: -60,

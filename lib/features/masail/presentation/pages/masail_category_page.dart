@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muslim_app/features/masail/presentation/cubit/masail_cubit.dart';
 import 'package:muslim_app/features/masail/data/models/masail_category_model.dart';
 import 'package:muslim_app/core/utils/language_utils.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/masail/presentation/pages/category_masail_page.dart';
@@ -87,7 +87,7 @@ class _MasailCategoryPageState extends State<MasailCategoryPage> {
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
     final langCode = context.read<SettingsCubit>().state.languageCode;
-    final l10n = AppLocalizations(langCode);
+    final l10n = context.l10n;
 
     if (_isLoading) {
       return Center(

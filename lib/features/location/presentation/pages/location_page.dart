@@ -7,7 +7,7 @@ import 'package:muslim_app/features/location/data/models/location_model.dart';
 import 'package:muslim_app/features/alarm/presentation/cubit/alarm_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 
 class LocationPage extends StatefulWidget {
@@ -68,7 +68,7 @@ class _LocationPageState extends State<LocationPage>
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, settings) {
         final theme = getThemeById(settings.themeMode);
-        final l10n = AppLocalizations(settings.languageCode);
+        final l10n = context.l10n;
 
         return Scaffold(
           backgroundColor: theme.background,

@@ -172,5 +172,31 @@
   "hijriMonth9": "Ramadan",
   "hijriMonth10": "Shawwal",
   "hijriMonth11": "Dhu al-Qi'dah",
-  "hijriMonth12": "Dhu al-Hijjah"
+  "hijriMonth12": "Dhu al-Hijjah",
+  "setAlarm": "Set Alarm",
+  "farzPrayers": "Farz Prayers",
+  "exactTime": "Exact Time",
+  "prayerAlarm": "Prayer Alarm",
+  "alarmOn": "Alarm On",
+  "alarmOff": "Alarm Off",
+  "prayerNotification": "Prayer Notification",
+  "waqtStartNotice": "Waqt Start Notice",
+  "timeAdjustment": "Time Adjustment",
+  "repeat": "Repeat",
+  "everyday": "Everyday",
+  "customDays": "Custom days",
+  "alarmSound": "Alarm Sound",
+  "silentVibrate": "Silent/vibrate",
+  "longBeep": "Long Beep",
+  "adhanMakka": "Adhan Makka",
+  "vibration": "Vibration",
+  "vibrateWithAlarm": "Vibrate with Alarm",
+  "minutesShort": "{value} min",
+  "@minutesShort": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

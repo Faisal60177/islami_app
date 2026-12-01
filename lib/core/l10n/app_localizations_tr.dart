@@ -529,4 +529,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'Zilhicce';
+
+  @override
+  String get setAlarm => 'Alarm Kur';
+
+  @override
+  String get farzPrayers => 'Farz Namazlar';
+
+  @override
+  String get exactTime => 'Tam Vaktinde';
+
+  @override
+  String get prayerAlarm => 'Namaz Alarmı';
+
+  @override
+  String get alarmOn => 'Alarm Açık';
+
+  @override
+  String get alarmOff => 'Alarm Kapalı';
+
+  @override
+  String get prayerNotification => 'Namaz Bildirimi';
+
+  @override
+  String get waqtStartNotice => 'Vakit Başlangıç Bildirimi';
+
+  @override
+  String get timeAdjustment => 'Zaman Ayarı';
+
+  @override
+  String get repeat => 'Tekrar';
+
+  @override
+  String get everyday => 'Her Gün';
+
+  @override
+  String get customDays => 'Özel Günler';
+
+  @override
+  String get alarmSound => 'Alarm Sesi';
+
+  @override
+  String get silentVibrate => 'Sessiz/titreşim';
+
+  @override
+  String get longBeep => 'Uzun Bip';
+
+  @override
+  String get adhanMakka => 'Mekke Ezanı';
+
+  @override
+  String get vibration => 'Titreşim';
+
+  @override
+  String get vibrateWithAlarm => 'Alarmla Titret';
+
+  @override
+  String minutesShort(String value) {
+    return '$value dk';
+  }
 }

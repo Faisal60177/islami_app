@@ -531,4 +531,63 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'Zulhijjah';
+
+  @override
+  String get setAlarm => 'Atur Alarm';
+
+  @override
+  String get farzPrayers => 'Shalat Wajib';
+
+  @override
+  String get exactTime => 'Tepat Waktu';
+
+  @override
+  String get prayerAlarm => 'Alarm Shalat';
+
+  @override
+  String get alarmOn => 'Alarm Aktif';
+
+  @override
+  String get alarmOff => 'Alarm Nonaktif';
+
+  @override
+  String get prayerNotification => 'Notifikasi Shalat';
+
+  @override
+  String get waqtStartNotice => 'Pemberitahuan Awal Waktu';
+
+  @override
+  String get timeAdjustment => 'Penyesuaian Waktu';
+
+  @override
+  String get repeat => 'Ulangi';
+
+  @override
+  String get everyday => 'Setiap Hari';
+
+  @override
+  String get customDays => 'Hari Kustom';
+
+  @override
+  String get alarmSound => 'Suara Alarm';
+
+  @override
+  String get silentVibrate => 'Senyap/getar';
+
+  @override
+  String get longBeep => 'Bip Panjang';
+
+  @override
+  String get adhanMakka => 'Adzan Makkah';
+
+  @override
+  String get vibration => 'Getar';
+
+  @override
+  String get vibrateWithAlarm => 'Getar bersama Alarm';
+
+  @override
+  String minutesShort(String value) {
+    return '$value mnt';
+  }
 }

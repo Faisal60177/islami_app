@@ -4,7 +4,7 @@ import 'package:muslim_app/features/duas/presentation/cubit/duas_cubit.dart';
 import 'package:muslim_app/features/duas/data/models/category_model.dart';
 import 'package:muslim_app/core/utils/language_utils.dart';
 import 'package:muslim_app/features/duas/presentation/pages/category_duas_page.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 
@@ -91,7 +91,7 @@ class _CategoryPageState extends State<CategoryPage> {
 
     // ✅ theme
     final settings = context.watch<SettingsCubit>().state;
-    final l10n = AppLocalizations(settings.languageCode);
+    final l10n = context.l10n;
     final theme = getThemeById(settings.themeMode);
 
     if (_isLoading) {
@@ -242,7 +242,7 @@ class _CategoryCardState extends State<_CategoryCard>
     final h = MediaQuery.of(context).size.height;
 
     final langCode = context.read<SettingsCubit>().state.languageCode;
-    final l10n = AppLocalizations(langCode);
+    final l10n = context.l10n;
 
     return GestureDetector(
       onTapDown: (_) => _controller.forward(),

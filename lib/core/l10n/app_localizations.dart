@@ -1151,6 +1151,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dhu al-Hijjah'**
   String get hijriMonth12;
+
+  /// No description provided for @setAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Alarm'**
+  String get setAlarm;
+
+  /// No description provided for @farzPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Farz Prayers'**
+  String get farzPrayers;
+
+  /// No description provided for @exactTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact Time'**
+  String get exactTime;
+
+  /// No description provided for @prayerAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Alarm'**
+  String get prayerAlarm;
+
+  /// No description provided for @alarmOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm On'**
+  String get alarmOn;
+
+  /// No description provided for @alarmOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm Off'**
+  String get alarmOff;
+
+  /// No description provided for @prayerNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Notification'**
+  String get prayerNotification;
+
+  /// No description provided for @waqtStartNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Waqt Start Notice'**
+  String get waqtStartNotice;
+
+  /// No description provided for @timeAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Adjustment'**
+  String get timeAdjustment;
+
+  /// No description provided for @repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeat;
+
+  /// No description provided for @everyday.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday'**
+  String get everyday;
+
+  /// No description provided for @customDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom days'**
+  String get customDays;
+
+  /// No description provided for @alarmSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm Sound'**
+  String get alarmSound;
+
+  /// No description provided for @silentVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent/vibrate'**
+  String get silentVibrate;
+
+  /// No description provided for @longBeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Long Beep'**
+  String get longBeep;
+
+  /// No description provided for @adhanMakka.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan Makka'**
+  String get adhanMakka;
+
+  /// No description provided for @vibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get vibration;
+
+  /// No description provided for @vibrateWithAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate with Alarm'**
+  String get vibrateWithAlarm;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} min'**
+  String minutesShort(String value);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/alarm/presentation/cubit/alarm_cubit.dart';
 import 'package:muslim_app/features/alarm/presentation/cubit/alarm_state.dart';
@@ -66,7 +66,7 @@ class AlarmListPage extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          l10n.translate('Set Alarm'),
+          l10n.setAlarm,
           style: TextStyle(color: theme.textHigh, fontWeight: FontWeight.w700),
         ),
       ),
@@ -80,10 +80,10 @@ class AlarmListPage extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              _sectionLabel(l10n.translate('Farz Prayers')),
+              _sectionLabel(l10n.farzPrayers),
               _card(context, farzPrayerIds),
               const SizedBox(height: 20),
-              _sectionLabel(l10n.translate('Nafal Prayers')),
+              _sectionLabel(l10n.nafalPrayers),
               _card(context, nafalPrayerIds),
             ],
           );
@@ -146,8 +146,8 @@ class AlarmListPage extends StatelessWidget {
                     children: [
                       Text(
                         setting.enabled
-                            ? l10n.translate('Alarm On')
-                            : l10n.translate('Alarm Off'),
+                            ? l10n.alarmOn
+                            : l10n.alarmOff,
                         style: TextStyle(
                           color: setting.enabled ? theme.accent : theme.textLow,
                           fontSize: 12,

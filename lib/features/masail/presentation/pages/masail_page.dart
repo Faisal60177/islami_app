@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/masail/presentation/pages/masail_category_page.dart';
@@ -44,7 +44,7 @@ class _MasailPageState extends State<MasailPage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final theme = getThemeById(context.watch<SettingsCubit>().state.themeMode);
     final langCode = context.watch<SettingsCubit>().state.languageCode;
-    final l10n = AppLocalizations(langCode);
+    final l10n = context.l10n;
     final isRtl = l10n.isRtl;
 
     final size = MediaQuery.of(context).size;

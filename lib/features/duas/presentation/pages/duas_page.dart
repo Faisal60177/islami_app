@@ -5,7 +5,7 @@ import 'package:muslim_app/features/duas/presentation/pages/category_page.dart';
 import 'package:muslim_app/features/duas/presentation/pages/favorite_page.dart';
 import 'package:muslim_app/features/duas/presentation/pages/bookmark_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/home/presentation/pages/home_page.dart';
@@ -59,7 +59,7 @@ class _DuasPageState extends State<DuasPage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsCubit>().state;
     final langCode = settings.languageCode;
-    final l10n = AppLocalizations(langCode);
+    final l10n = context.l10n;
     final isRtl = l10n.isRtl;
     final theme = getThemeById(settings.themeMode);
 

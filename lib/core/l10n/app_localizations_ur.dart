@@ -529,4 +529,63 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'ذوالحجہ';
+
+  @override
+  String get setAlarm => 'الارم سیٹ کریں';
+
+  @override
+  String get farzPrayers => 'فرض نمازیں';
+
+  @override
+  String get exactTime => 'عین وقت پر';
+
+  @override
+  String get prayerAlarm => 'نماز کا الارم';
+
+  @override
+  String get alarmOn => 'الارم آن';
+
+  @override
+  String get alarmOff => 'الارم آف';
+
+  @override
+  String get prayerNotification => 'نماز کی اطلاع';
+
+  @override
+  String get waqtStartNotice => 'وقت شروع ہونے کی اطلاع';
+
+  @override
+  String get timeAdjustment => 'وقت کی ایڈجسٹمنٹ';
+
+  @override
+  String get repeat => 'دہرائیں';
+
+  @override
+  String get everyday => 'روزانہ';
+
+  @override
+  String get customDays => 'منتخب دن';
+
+  @override
+  String get alarmSound => 'الارم کی آواز';
+
+  @override
+  String get silentVibrate => 'خاموش/وائبریٹ';
+
+  @override
+  String get longBeep => 'لمبی بیپ';
+
+  @override
+  String get adhanMakka => 'اذان مکہ';
+
+  @override
+  String get vibration => 'وائبریشن';
+
+  @override
+  String get vibrateWithAlarm => 'الارم کے ساتھ وائبریٹ';
+
+  @override
+  String minutesShort(String value) {
+    return '$value منٹ';
+  }
 }

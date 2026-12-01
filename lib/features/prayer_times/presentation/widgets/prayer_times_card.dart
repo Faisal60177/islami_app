@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:muslim_app/features/prayer_times/data/models/prayer_times_models.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 
 class PrayerTimesCard extends StatelessWidget {

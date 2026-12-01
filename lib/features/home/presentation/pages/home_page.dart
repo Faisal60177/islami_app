@@ -17,7 +17,7 @@ import 'package:muslim_app/features/notification/presentation/cubit/notification
 import 'package:muslim_app/features/notification/presentation/cubit/notification_state.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/prayer_times/presentation/widgets/prayer_times_card.dart';
 import 'package:muslim_app/features/home/presentation/widgets/mosque.dart';
@@ -192,8 +192,8 @@ class _PrayerTimesPageState extends State<HomePage> {
   }
 
   String _hijriMonthName(int month, AppLocalizations l10n) =>
-      l10n.translate('hijri_month_$month');
-  String _ahLabel(AppLocalizations l10n) => l10n.translate('hijri_ah');
+      l10n.byKey('hijri_month_$month');
+  String _ahLabel(AppLocalizations l10n) => l10n.byKey('hijri_ah');
 
   String _currentPrayer(PrayerTimesModel t) {
     final now = DateTime.now();
@@ -222,7 +222,7 @@ class _PrayerTimesPageState extends State<HomePage> {
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, settings) {
         final theme = getThemeById(settings.themeMode);
-        final l10n = AppLocalizations(settings.languageCode);
+        final l10n = context.l10n;
         final hijriOff = settings.hijriOffset;
         final use24h = settings.use24Hour;
 

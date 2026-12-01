@@ -6,7 +6,7 @@ import 'package:muslim_app/features/masail/data/models/masail_model.dart';
 import 'package:muslim_app/core/utils/language_utils.dart';
 import 'package:muslim_app/features/masail/presentation/pages/masail_detail_page.dart';
 // for MasailCard, _Chip
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 
@@ -89,7 +89,7 @@ class _BookmarkedMasailPageState extends State<BookmarkedMasailPage>
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
     final langCode = context.read<SettingsCubit>().state.languageCode;
-    final l10n = AppLocalizations(langCode);
+    final l10n = context.l10n;
 
     if (isLoading) {
       return Center(

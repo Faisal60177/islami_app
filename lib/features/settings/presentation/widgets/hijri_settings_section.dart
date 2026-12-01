@@ -4,7 +4,7 @@ import 'package:hijri/hijri_calendar.dart';
 
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 
 class HijriSettingsSection extends StatelessWidget {

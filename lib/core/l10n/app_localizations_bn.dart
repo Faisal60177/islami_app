@@ -529,4 +529,63 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'জিলহজ';
+
+  @override
+  String get setAlarm => 'অ্যালার্ম সেট করুন';
+
+  @override
+  String get farzPrayers => 'ফরজ নামাজ';
+
+  @override
+  String get exactTime => 'ঠিক সময়ে';
+
+  @override
+  String get prayerAlarm => 'নামাজের অ্যালার্ম';
+
+  @override
+  String get alarmOn => 'অ্যালার্ম চালু';
+
+  @override
+  String get alarmOff => 'অ্যালার্ম বন্ধ';
+
+  @override
+  String get prayerNotification => 'নামাজের নোটিফিকেশন';
+
+  @override
+  String get waqtStartNotice => 'ওয়াক্ত শুরুর বিজ্ঞপ্তি';
+
+  @override
+  String get timeAdjustment => 'সময় সমন্বয়';
+
+  @override
+  String get repeat => 'পুনরাবৃত্তি';
+
+  @override
+  String get everyday => 'প্রতিদিন';
+
+  @override
+  String get customDays => 'নির্বাচিত দিন';
+
+  @override
+  String get alarmSound => 'অ্যালার্মের শব্দ';
+
+  @override
+  String get silentVibrate => 'নীরব/ভাইব্রেট';
+
+  @override
+  String get longBeep => 'দীর্ঘ বিপ';
+
+  @override
+  String get adhanMakka => 'মক্কার আযান';
+
+  @override
+  String get vibration => 'ভাইব্রেশন';
+
+  @override
+  String get vibrateWithAlarm => 'অ্যালার্মের সাথে ভাইব্রেট';
+
+  @override
+  String minutesShort(String value) {
+    return '$value মিনিট';
+  }
 }

@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muslim_app/features/masail/presentation/cubit/masail_cubit.dart';
 import 'package:muslim_app/features/masail/data/models/masail_model.dart';
 import 'package:muslim_app/core/utils/language_utils.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 

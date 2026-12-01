@@ -17,7 +17,7 @@ import 'package:muslim_app/features/duas/presentation/pages/duas_page.dart';
 import 'package:muslim_app/features/menu/presentation/pages/menu_page.dart';
 import 'package:muslim_app/features/quran_tilawat/presentation/pages/quran_download_page.dart';
 import 'package:muslim_app/features/quran_tilawat/data/services/quran_download_service.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 
 class QuranPage extends StatelessWidget {
   const QuranPage({super.key});
@@ -98,7 +98,7 @@ class _QuranPageBodyState extends State<_QuranPageBody>
   Widget build(BuildContext context) {
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (ctx, settings) {
-        final l10n = AppLocalizations(settings.languageCode);
+        final l10n = context.l10n;
         final theme = getThemeById(settings.themeMode);
         final mq = MediaQuery.of(context);
         final sw = mq.size.width;

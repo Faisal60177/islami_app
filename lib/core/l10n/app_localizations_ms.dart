@@ -531,4 +531,63 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'Zulhijjah';
+
+  @override
+  String get setAlarm => 'Tetapkan Penggera';
+
+  @override
+  String get farzPrayers => 'Solat Fardhu';
+
+  @override
+  String get exactTime => 'Tepat Pada Masa';
+
+  @override
+  String get prayerAlarm => 'Penggera Solat';
+
+  @override
+  String get alarmOn => 'Penggera Hidup';
+
+  @override
+  String get alarmOff => 'Penggera Mati';
+
+  @override
+  String get prayerNotification => 'Pemberitahuan Solat';
+
+  @override
+  String get waqtStartNotice => 'Notis Awal Waktu';
+
+  @override
+  String get timeAdjustment => 'Pelarasan Masa';
+
+  @override
+  String get repeat => 'Ulang';
+
+  @override
+  String get everyday => 'Setiap Hari';
+
+  @override
+  String get customDays => 'Hari Tersuai';
+
+  @override
+  String get alarmSound => 'Bunyi Penggera';
+
+  @override
+  String get silentVibrate => 'Senyap/getar';
+
+  @override
+  String get longBeep => 'Bip Panjang';
+
+  @override
+  String get adhanMakka => 'Azan Makkah';
+
+  @override
+  String get vibration => 'Getaran';
+
+  @override
+  String get vibrateWithAlarm => 'Getar bersama Penggera';
+
+  @override
+  String minutesShort(String value) {
+    return '$value min';
+  }
 }

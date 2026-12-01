@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart' hide RepeatMode;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
 import 'package:muslim_app/features/alarm/presentation/cubit/alarm_cubit.dart';
 import 'package:muslim_app/features/alarm/data/models/alarm_settings_model.dart';
 import 'package:muslim_app/features/alarm/data/services/alarm_sound_preview.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 class AlarmDetailPage extends StatefulWidget {
   final AppThemeOption theme;
@@ -25,16 +26,6 @@ class AlarmDetailPage extends StatefulWidget {
 class _AlarmDetailPageState extends State<AlarmDetailPage> {
   late PrayerAlarmSetting _draft;
   final _preview = AlarmSoundPreview();
-
-  static const _weekdayLabels = [
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-    'Sun',
-  ];
 
   @override
   void initState() {
@@ -70,9 +61,14 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
   }
 
   String _offsetLabel(int minutes) {
-    if (minutes == 0) return widget.l10n.translate('Exact Time');
+    if (minutes == 0) return widget.l10n.exactTime;
     final sign = minutes > 0 ? '+' : '';
-    return '$sign$minutes min';
+    return widget.l10n.minutesShort(context.digits('$sign$minutes'));
+  }
+
+  String _weekdayLabel(int index) {
+    final locale = Localizations.localeOf(context).toString();
+    return DateFormat.E(locale).format(DateTime(2024, 1, 1 + index));
   }
 
   @override
@@ -119,7 +115,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.translate('Prayer Alarm'),
+                        l10n.prayerAlarm,
                         style: TextStyle(
                           color: theme.textHigh,
                           fontSize: 15,
@@ -129,8 +125,8 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                       const SizedBox(height: 2),
                       Text(
                         _draft.enabled
-                            ? l10n.translate('Alarm On')
-                            : l10n.translate('Alarm Off'),
+                            ? l10n.alarmOn
+                            : l10n.alarmOff,
                         style: TextStyle(color: theme.textLow, fontSize: 12),
                       ),
                     ],
@@ -171,7 +167,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.translate('Prayer Notification'),
+                        l10n.prayerNotification,
                         style: TextStyle(
                           color: theme.textHigh,
                           fontSize: 14,
@@ -179,7 +175,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                         ),
                       ),
                       Text(
-                        l10n.translate('Waqt Start Notice'),
+                        l10n.waqtStartNotice,
                         style: TextStyle(color: theme.textLow, fontSize: 12),
                       ),
                     ],
@@ -209,7 +205,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      l10n.translate('Time Adjustment'),
+                      l10n.timeAdjustment,
                       style: TextStyle(
                         color: theme.textHigh,
                         fontSize: 14,
@@ -261,7 +257,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '-60 min',
+                      l10n.minutesShort(context.digits('-60')),
                       style: TextStyle(color: theme.textLow, fontSize: 11),
                     ),
                     Text(
@@ -273,7 +269,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                       ),
                     ),
                     Text(
-                      '+60 min',
+                      l10n.minutesShort(context.digits('+60')),
                       style: TextStyle(color: theme.textLow, fontSize: 11),
                     ),
                   ],
@@ -289,7 +285,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.translate('Repeat'),
+                  l10n.repeat,
                   style: TextStyle(
                     color: theme.textHigh,
                     fontSize: 14,
@@ -303,7 +299,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                       child: _repeatOption(
                         theme,
                         RepeatMode.everyday,
-                        l10n.translate('Everyday'),
+                        l10n.everyday,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -311,7 +307,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                       child: _repeatOption(
                         theme,
                         RepeatMode.customDays,
-                        l10n.translate('Custom days'),
+                        l10n.customDays,
                       ),
                     ),
                   ],
@@ -353,12 +349,19 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                                   : theme.textLow.withValues(alpha: 0.25),
                             ),
                           ),
-                          child: Text(
-                            _weekdayLabels[i],
-                            style: TextStyle(
-                              color: selected ? Colors.white : theme.textLow,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Padding(
+                              padding: const EdgeInsets.all(2),
+                              child: Text(
+                                _weekdayLabel(i),
+                                style: TextStyle(
+                                  color:
+                                  selected ? Colors.white : theme.textLow,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -378,7 +381,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.translate('Alarm Sound'),
+                  l10n.alarmSound,
                   style: TextStyle(
                     color: theme.textHigh,
                     fontSize: 14,
@@ -389,20 +392,20 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                 _soundOption(
                   theme,
                   AlarmSoundType.silent,
-                  l10n.translate('Silent/vibrate'),
+                  l10n.silentVibrate,
                   canPreview: true,
                 ),
                 const SizedBox(height: 8),
                 _soundOption(
                   theme,
                   AlarmSoundType.beep,
-                  l10n.translate('Long Beep'),
+                  l10n.longBeep,
                 ),
                 const SizedBox(height: 8),
                 _soundOption(
                   theme,
                   AlarmSoundType.adhan,
-                  l10n.translate('Adhan Makka'),
+                  l10n.adhanMakka,
                 ),
               ],
             ),
@@ -433,7 +436,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.translate('vibration'),
+                        l10n.vibration,
                         style: TextStyle(
                           color: theme.textHigh,
                           fontSize: 14,
@@ -441,7 +444,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                         ),
                       ),
                       Text(
-                        l10n.translate('Vibrate with Alarm'),
+                        l10n.vibrateWithAlarm,
                         style: TextStyle(color: theme.textLow, fontSize: 12),
                       ),
                     ],
@@ -475,7 +478,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(l10n.translate('Save')),
+                    content: Text(l10n.save),
                     backgroundColor: theme.accent,
                     behavior: SnackBarBehavior.floating,
                     duration: const Duration(seconds: 1),
@@ -484,7 +487,7 @@ class _AlarmDetailPageState extends State<AlarmDetailPage> {
                 Navigator.pop(context);
               },
               child: Text(
-                l10n.translate('Save'),
+                l10n.save,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 15,

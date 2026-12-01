@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:muslim_app/features/auth/presentation/providers/auth_notifier.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
@@ -36,7 +36,7 @@ class MenuPage extends StatelessWidget {
     // ✅ Single BlocBuilder at the top — l10n + theme flow down to every child
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, state) {
-        final l10n = AppLocalizations(state.languageCode);
+        final l10n = context.l10n;
         final thm = getThemeById(state.themeMode);
 
         return Scaffold(
@@ -232,7 +232,7 @@ class MenuPage extends StatelessWidget {
                     const SizedBox(height: 24),
 
                     // ── Session section ──────────────────────────────────
-                    _sectionLabel(l10n.sessionLabel, thm),
+                    _sectionLabel(l10n.session, thm),
                     const SizedBox(height: 10),
                     _SignOutTile(l10n: l10n, thm: thm),
                     const SizedBox(height: 32),

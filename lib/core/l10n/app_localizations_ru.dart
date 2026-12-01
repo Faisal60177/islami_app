@@ -531,4 +531,63 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'Зуль-хиджа';
+
+  @override
+  String get setAlarm => 'Установить будильник';
+
+  @override
+  String get farzPrayers => 'Обязательные молитвы';
+
+  @override
+  String get exactTime => 'Точное время';
+
+  @override
+  String get prayerAlarm => 'Будильник на молитву';
+
+  @override
+  String get alarmOn => 'Будильник включён';
+
+  @override
+  String get alarmOff => 'Будильник выключен';
+
+  @override
+  String get prayerNotification => 'Уведомление о молитве';
+
+  @override
+  String get waqtStartNotice => 'Уведомление о начале времени';
+
+  @override
+  String get timeAdjustment => 'Корректировка времени';
+
+  @override
+  String get repeat => 'Повтор';
+
+  @override
+  String get everyday => 'Каждый день';
+
+  @override
+  String get customDays => 'Выбранные дни';
+
+  @override
+  String get alarmSound => 'Звук будильника';
+
+  @override
+  String get silentVibrate => 'Без звука/вибрация';
+
+  @override
+  String get longBeep => 'Длинный сигнал';
+
+  @override
+  String get adhanMakka => 'Азан Мекки';
+
+  @override
+  String get vibration => 'Вибрация';
+
+  @override
+  String get vibrateWithAlarm => 'Вибрация с будильником';
+
+  @override
+  String minutesShort(String value) {
+    return '$value мин';
+  }
 }

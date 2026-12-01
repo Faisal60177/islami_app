@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:muslim_app/features/prayer_times/presentation/cubit/prayer_times_cubit.dart';
 import 'package:muslim_app/features/prayer_times/presentation/cubit/prayer_times_state.dart';
 import 'package:muslim_app/features/prayer_times/data/models/prayer_times_models.dart';
-import 'package:muslim_app/core/l10n/app_localizations.dart';
+import 'package:muslim_app/core/l10n/l10n_extensions.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:muslim_app/features/settings/presentation/cubit/settings_state.dart';
 import 'package:muslim_app/app/theme/app_themes.dart';
@@ -126,7 +126,7 @@ class _MonthlyCalendarPageState extends State<MonthlyCalendarPage>
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, settings) {
         final theme = getThemeById(settings.themeMode);
-        final l10n = AppLocalizations(settings.languageCode);
+        final l10n = context.l10n;
         final use24h = settings.use24Hour;
 
         return Scaffold(
