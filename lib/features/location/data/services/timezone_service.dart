@@ -27,7 +27,10 @@ class TimezoneService {
 
   static String _coordinateFallback(double lat, double lng) {
     for (final z in _zones) {
-      if (lat >= z.minLat && lat <= z.maxLat && lng >= z.minLng && lng <= z.maxLng) {
+      if (lat >= z.minLat &&
+          lat <= z.maxLat &&
+          lng >= z.minLng &&
+          lng <= z.maxLng) {
         return z.tz;
       }
     }
@@ -37,27 +40,40 @@ class TimezoneService {
   }
 
   static const _utcFallback = {
-    -12: 'Etc/GMT+12', -11: 'Pacific/Pago_Pago',
-    -10: 'Pacific/Honolulu', -9: 'America/Anchorage',
-    -8: 'America/Los_Angeles', -7: 'America/Denver',
-    -6: 'America/Chicago', -5: 'America/New_York',
-    -4: 'America/Halifax', -3: 'America/Sao_Paulo',
-    -2: 'Atlantic/South_Georgia', -1: 'Atlantic/Azores',
-    0: 'Europe/London', 1: 'Europe/Paris',
-    2: 'Europe/Cairo', 3: 'Asia/Riyadh',
-    4: 'Asia/Dubai', 5: 'Asia/Karachi',
-    6: 'Asia/Dhaka', 7: 'Asia/Bangkok',
-    8: 'Asia/Shanghai', 9: 'Asia/Tokyo',
-    10: 'Australia/Sydney', 11: 'Pacific/Noumea',
-    12: 'Pacific/Auckland', 13: 'Pacific/Apia',
-    14: 'Pacific/Kiritimati', 15: 'Asia/Kuching',
+    -12: 'Etc/GMT+12',
+    -11: 'Pacific/Pago_Pago',
+    -10: 'Pacific/Honolulu',
+    -9: 'America/Anchorage',
+    -8: 'America/Los_Angeles',
+    -7: 'America/Denver',
+    -6: 'America/Chicago',
+    -5: 'America/New_York',
+    -4: 'America/Halifax',
+    -3: 'America/Sao_Paulo',
+    -2: 'Atlantic/South_Georgia',
+    -1: 'Atlantic/Azores',
+    0: 'Europe/London',
+    1: 'Europe/Paris',
+    2: 'Europe/Cairo',
+    3: 'Asia/Riyadh',
+    4: 'Asia/Dubai',
+    5: 'Asia/Karachi',
+    6: 'Asia/Dhaka',
+    7: 'Asia/Bangkok',
+    8: 'Asia/Shanghai',
+    9: 'Asia/Tokyo',
+    10: 'Australia/Sydney',
+    11: 'Pacific/Noumea',
+    12: 'Pacific/Auckland',
+    13: 'Pacific/Apia',
+    14: 'Pacific/Kiritimati',
+    15: 'Asia/Kuching',
   };
 
   // ── Zone table ──────────────────────────────────────────────────────────
   // Each _Zone: (minLat, maxLat, minLng, maxLng, 'IANA/Timezone')
   // Sub-regions listed before their parent country to get the right match.
   static const List<_Zone> _zones = [
-
     // ── Asia ────────────────────────────────────────────────────────────────
 
     // Bangladesh
@@ -99,15 +115,13 @@ class TimezoneService {
     // Malaysia – Peninsular
     _Zone(1.2, 7.4, 99.6, 104.6, 'Asia/Kuala_Lumpur'),
 
-// Zone table – Peninsular Malaysia
+    // Zone table – Peninsular Malaysia
     _Zone(1.2, 7.4, 99.6, 104.6, 'Asia/Kuching'), // ✅ was 'Asia/Kuala_Lumpur'
-
     // Indonesia – Java/Sumatra (WIB)
     _Zone(-8.8, 5.9, 95.0, 108.8, 'Asia/Jakarta'),
 
     // Singapore
     _Zone(1.1, 1.5, 103.6, 104.0, 'Asia/Singapore'),
-
 
     // Philippines
     _Zone(4.5, 21.2, 116.9, 126.6, 'Asia/Manila'),
@@ -116,7 +130,6 @@ class TimezoneService {
     _Zone(-11.0, -7.9, 108.8, 115.7, 'Asia/Makassar'),
     // Indonesia – Maluku/Papua (WIT)
     _Zone(-8.8, 2.0, 130.0, 141.0, 'Asia/Jayapura'),
-
 
     // China
     _Zone(18.0, 53.6, 73.5, 135.1, 'Asia/Shanghai'),

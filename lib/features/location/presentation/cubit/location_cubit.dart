@@ -5,7 +5,7 @@ import 'package:muslim_app/features/location/data/datasources/location_local_dat
 import 'package:muslim_app/features/location/data/models/location_model.dart';
 import 'package:muslim_app/features/location/data/repositories/location_repository.dart';
 import 'package:muslim_app/features/location/presentation/cubit/location_state.dart';
-
+import 'package:flutter/foundation.dart';
 
 class LocationCubit extends Cubit<LocationState> {
   final LocationRepository repository;
@@ -13,30 +13,30 @@ class LocationCubit extends Cubit<LocationState> {
   final PermissionService permissionService;
 
   LocationCubit(this.repository, this.storage, this.permissionService)
-      : super(LocationInitial());
+    : super(LocationInitial());
 
   Future<void> loadSavedLocation() async {
     final saved = await storage.getSavedLocation();
 
     if (saved != null) {
-      print("Last Saved Location Loaded:");
-      print("Latitude: ${saved.latitude}");
-      print("Longitude: ${saved.longitude}");
-      print("Time Zone: ${saved.timeZone}");
-      print("City: ${saved.city}");
-      print("Country: ${saved.country}");
+      debugPrint("Last Saved Location Loaded:");
+      debugPrint("Latitude: ${saved.latitude}");
+      debugPrint("Longitude: ${saved.longitude}");
+      debugPrint("Time Zone: ${saved.timeZone}");
+      debugPrint("City: ${saved.city}");
+      debugPrint("Country: ${saved.country}");
 
       emit(LocationLoaded(saved));
     } else {
       final defaultLocation = DefaultLocation.location;
       await storage.saveLocation(defaultLocation);
 
-      print("Default Location Saved (first run):");
-      print("Latitude: ${defaultLocation.latitude}");
-      print("Longitude: ${defaultLocation.longitude}");
-      print("Time Zone: ${defaultLocation.timeZone}");
-      print("City: ${defaultLocation.city}");
-      print("Country: ${defaultLocation.country}");
+      debugPrint("Default Location Saved (first run):");
+      debugPrint("Latitude: ${defaultLocation.latitude}");
+      debugPrint("Longitude: ${defaultLocation.longitude}");
+      debugPrint("Time Zone: ${defaultLocation.timeZone}");
+      debugPrint("City: ${defaultLocation.city}");
+      debugPrint("Country: ${defaultLocation.country}");
 
       emit(LocationLoaded(defaultLocation));
     }
@@ -66,14 +66,13 @@ class LocationCubit extends Cubit<LocationState> {
       case LocationAccess.deniedForever:
         await permissionService.openAppSettings();
       case LocationAccess.denied:
-        await getGPSLocation(); // asks again
+        await getGPSLocation();
       case LocationAccess.granted:
         break;
     }
   }
 
   Future<void> selectLocation(LocationModel location) async {
-
     emit(LocationLoaded(location));
   }
 
@@ -93,13 +92,9 @@ class LocationCubit extends Cubit<LocationState> {
       final location = (state as LocationLoaded).location;
       await storage.saveLocation(location);
 
-      print("Location Saved (explicit):");
-      print(location.latitude);
-      print(location.longitude);
-      print(location.timeZone);
-      print(location.city);
-      print(location.country);
+      debugPrint(location.timeZone);
+      debugPrint(location.city);
+      debugPrint(location.country);
     }
   }
-
 }

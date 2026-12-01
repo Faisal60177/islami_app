@@ -3,20 +3,22 @@ import 'package:http/http.dart' as http;
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:muslim_app/features/location/data/models/location_model.dart';
-import 'package:muslim_app/features/location/data/services/timezone_service.dart'; // NEW
+import 'package:muslim_app/features/location/data/services/timezone_service.dart';
 
 class LocationRepository {
-
   Future<LocationModel> getCurrentLocation() async {
     Position position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+        timeLimit: Duration(seconds: 15),
+      ),
     );
 
     final lat = position.latitude;
     final lon = position.longitude;
 
     List<Placemark> placemarks = await placemarkFromCoordinates(lat, lon);
-    final city    = placemarks.first.locality ?? '';
+    final city = placemarks.first.locality ?? '';
     final country = placemarks.first.country ?? '';
 
     // ✅ Resolve timezone
@@ -33,16 +35,19 @@ class LocationRepository {
 
   Future<List<LocationModel>> searchLocation(String query) async {
     final encodedQuery = Uri.encodeComponent(query);
-    final url = "https://nominatim.openstreetmap.org/search"
+    final url =
+        "https://nominatim.openstreetmap.org/search"
         "?q=$encodedQuery&format=json&limit=5";
 
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        'User-Agent': 'islamic_app (your_email@gmail.com)',
-        'Accept': 'application/json',
-      },
-    ).timeout(const Duration(seconds: 10));
+    final response = await http
+        .get(
+          Uri.parse(url),
+          headers: {
+            'User-Agent': 'islamic_app (your_email@gmail.com)',
+            'Accept': 'application/json',
+          },
+        )
+        .timeout(const Duration(seconds: 10));
 
     final data = jsonDecode(response.body) as List;
 

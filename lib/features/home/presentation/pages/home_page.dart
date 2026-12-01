@@ -278,6 +278,8 @@ class _PrayerTimesPageState extends State<HomePage> {
                     backgroundColor: color,
                     action: action,
                     behavior: SnackBarBehavior.floating,
+                    duration: const Duration(seconds: 4),
+                    persist: false,
                   ),
                 );
               },
