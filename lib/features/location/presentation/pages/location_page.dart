@@ -26,7 +26,6 @@ class _LocationPageState extends State<LocationPage>
   late Animation<Offset> _slideAnimation;
   late final AppLifecycleListener _lifecycleListener;
 
-
   @override
   void initState() {
     super.initState();
@@ -190,7 +189,26 @@ class _LocationPageState extends State<LocationPage>
                                       _buildLoadingState(sw, sh, l10n, theme),
 
                                     if (state is LocationPermissionDenied)
-                                      _buildPermissionDenied(sw, l10n, theme),
+                                      _buildPermissionDenied(
+                                        context,
+                                        state.access,
+                                        sw,
+                                        l10n,
+                                        theme,
+                                      ),
+
+                                    if (state is LocationError) ...[
+                                      Text(
+                                        state.message,
+                                        style: TextStyle(color: theme.danger),
+                                      ),
+                                      TextButton(
+                                        onPressed: () => context
+                                            .read<LocationCubit>()
+                                            .getGPSLocation(),
+                                        child: const Text('Try again'),
+                                      ),
+                                    ],
 
                                     if (state is LocationSearchResults)
                                       _buildSearchResults(
@@ -621,10 +639,24 @@ class _LocationPageState extends State<LocationPage>
 
   // ────────────────────────────────────────────────
   Widget _buildPermissionDenied(
+    BuildContext context,
+    LocationAccess access,
     double sw,
     AppLocalizations l10n,
     AppThemeOption theme,
   ) {
+    final (title, buttonText) = switch (access) {
+      LocationAccess.serviceDisabled => (
+        'Location is turned off',
+        'Turn on location',
+      ),
+      LocationAccess.deniedForever => (
+        l10n.locationPermissionDeniedTitle,
+        'Open app settings',
+      ),
+      _ => (l10n.locationPermissionDeniedTitle, 'Try again'),
+    };
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(sw * 0.06),
@@ -645,7 +677,7 @@ class _LocationPageState extends State<LocationPage>
           ),
           SizedBox(height: sw * 0.03),
           Text(
-            l10n.locationPermissionDeniedTitle,
+            title,
             style: TextStyle(
               color: theme.textHigh,
               fontSize: sw * 0.045,
@@ -658,6 +690,12 @@ class _LocationPageState extends State<LocationPage>
             l10n.enableGpsPermissionDesc,
             style: TextStyle(color: theme.textLow, fontSize: sw * 0.037),
             textAlign: TextAlign.center,
+          ),
+          SizedBox(height: sw * 0.04),
+          ElevatedButton(
+            onPressed: () =>
+                context.read<LocationCubit>().openSettingsFor(access),
+            child: Text(buttonText),
           ),
         ],
       ),

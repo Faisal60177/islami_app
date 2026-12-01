@@ -24,6 +24,8 @@ import 'package:muslim_app/features/home/presentation/widgets/mosque.dart';
 import 'package:muslim_app/features/home/presentation/widgets/ring_animation.dart';
 import 'package:flutter/services.dart';
 import 'package:muslim_app/features/alarm/presentation/pages/alarm_list_page.dart';
+import 'package:muslim_app/core/services/permission_service.dart';
+import 'package:muslim_app/features/alarm/presentation/cubit/alarm_cubit.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -236,51 +238,48 @@ class _PrayerTimesPageState extends State<HomePage> {
               displacement: 80,
               onRefresh: () async {
                 final locationCubit = context.read<LocationCubit>();
-                locationCubit.getGPSLocation();
+                final alarmCubit = context.read<AlarmCubit>();
+                await locationCubit.getGPSLocation();
 
-                final result = await Future.any([
-                  Stream.periodic(const Duration(milliseconds: 100))
-                      .asyncMap((_) => locationCubit.state)
-                      .firstWhere(
-                        (s) =>
-                            s is LocationLoaded ||
-                            s is LocationPermissionDenied,
-                      ),
-                  Future.delayed(const Duration(seconds: 10)),
-                ]);
-
-                if (!context.mounted) return;
+                final result = locationCubit.state;
+                String message = 'Could not get your location';
+                Color color = theme.danger;
+                SnackBarAction? action;
 
                 if (result is LocationLoaded) {
                   await locationCubit.saveCurrentLocation();
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(l10n.locationUpdatedSuccessfully),
-                      backgroundColor: accent,
-                      behavior: SnackBarBehavior.floating,
-                      duration: const Duration(seconds: 2),
-                    ),
+                  await alarmCubit.onLocationUpdated(
+                    location: result.location,
+                    timeZoneName: result.location.timeZone,
                   );
-                } else if (result is LocationPermissionDenied) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(l10n.permissionDenied),
-                      backgroundColor: theme.danger,
-                      behavior: SnackBarBehavior.floating,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
+                  message = l10n.locationUpdatedSuccessfully;
+                  color = accent;
                 } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(l10n.permissionDenied),
-                      backgroundColor: Colors.orange[400],
-                      behavior: SnackBarBehavior.floating,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
+                  if (result is LocationPermissionDenied) {
+                    message = result.access == LocationAccess.serviceDisabled
+                        ? 'Location is turned off'
+                        : l10n.permissionDenied;
+                    if (result.access != LocationAccess.denied) {
+                      action = SnackBarAction(
+                        label: 'Settings',
+                        textColor: Colors.white,
+                        onPressed: () =>
+                            locationCubit.openSettingsFor(result.access),
+                      );
+                    }
+                  }
+                  await locationCubit.loadSavedLocation();
                 }
+
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(message),
+                    backgroundColor: color,
+                    action: action,
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
               },
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
